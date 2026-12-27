@@ -6,10 +6,9 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Acerta o Bichinho</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Baloo 2"; font-weight: 600 800; font-display: swap; src: url(assets/fontes/baloo-2.woff2) format("woff2"); }
+  @font-face { font-family: "Nunito"; font-weight: 600 900; font-display: swap; src: url(assets/fontes/nunito.woff2) format("woff2"); }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { height:100%; }
   body {
@@ -254,6 +253,51 @@
     .mascote-tela { animation:none; }
     .personagem.mascote.treme { animation:none; }
   }
+  .btnCasa {
+    width:52px; min-height:52px; flex:0 0 auto;
+    background:rgba(255,253,245,.94); border:3px solid #4e8f33; border-radius:16px;
+    box-shadow:0 3px 0 rgba(46,94,28,.55);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .btnCasa svg { width:26px; height:26px; }
+  .link-voltar { margin-top:14px; padding:10px 16px; font-weight:900; font-size:16px; color:#33591f; }
+  .tela > *:not(.mascote-tela) { flex-shrink:0; }
+  .mascote-tela { min-height:80px; }
+  @media (max-height: 800px) { .tela { padding-bottom:max(env(safe-area-inset-bottom,0px), 16px); } }
+  /* telas pequenas: tudo inteiro, sem rolar */
+  @media (max-width: 400px) {
+    #hud { gap:5px; }
+    .placar { padding:4px 2px 5px; }
+    .placar .rotulo { font-size:10.5px; letter-spacing:.03em; }
+    #btnSom, .btnCasa { width:44px; }
+  }
+  @media (max-height: 640px) {
+    .tela { padding:8px 14px 10px; }
+    .titulo { font-size:30px; }
+    .mascote-tela { height:104px; margin:4px 0 0; }
+    .explicacao { font-size:15px; line-height:1.3; margin-top:4px; }
+    .legenda { gap:6px; margin-top:8px; }
+    .legenda .item { font-size:13px; padding:2px 10px 2px 6px; border-width:2px; }
+    .legenda .item svg { width:26px; height:26px; }
+    .legenda .item img { height:28px; }
+    .resultado-grade { gap:7px; margin-top:10px; }
+    .resultado { padding:6px 8px; min-width:84px; }
+    .resultado .rotulo { font-size:11px; letter-spacing:.04em; }
+    .resultado .valor { font-size:28px; }
+    #recordeNovo { margin-top:6px; font-size:17px; padding:2px 16px; }
+    .btn-jogar { margin-top:10px; font-size:24px; padding:6px 40px 8px; min-height:50px; }
+    .link-voltar { margin-top:8px; }
+  }
+  /* celular deitado: mascote de um lado, texto e botão do outro */
+  @media (max-height: 480px) and (orientation: landscape) {
+    .tela { display:grid; grid-template-columns:minmax(0,34%) minmax(0,1fr); column-gap:16px; align-content:center; justify-items:center; }
+    .tela > * { grid-column:2; }
+    .tela > *:first-child { margin-top:0; }
+    .tela > *:last-child { margin-bottom:0; }
+    .mascote-tela { grid-column:1; grid-row:1 / span 7; height:200px; align-self:center; }
+    #telaInicio .titulo br { display:none; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) { #telaInicio .titulo .destaque { margin-left:.25em; } }
 </style>
 </head>
 <body>
@@ -263,10 +307,11 @@
   <div class="nuvem b" aria-hidden="true"></div>
 
   <div id="hud" aria-live="off">
-    <div class="placar"><div class="rotulo">Pontos</div><div class="valor" id="pontosValor">0</div></div>
+    <div class="placar"><div class="rotulo" data-t="pontos">Pontos</div><div class="valor" id="pontosValor">0</div></div>
     <div class="placar"><div class="rotulo">Combo</div><div class="valor" id="comboValor">x0</div></div>
-    <div class="placar"><div class="rotulo">Tempo</div><div class="valor" id="tempoValor">45</div></div>
-    <button id="btnSom" type="button" aria-label="Desligar o som">
+    <div class="placar"><div class="rotulo" data-t="tempo">Tempo</div><div class="valor" id="tempoValor">45</div></div>
+    <a class="btnCasa voltar" href="index.html" data-t-nome="voltar" aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11.4h2.7V20.3h5V14.6h3v5.7h5v-8.9h2.7z" fill="#4e8f33" stroke="#4e8f33" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+    <button id="btnSom" type="button" data-t-nome="desligarSom" aria-label="Desligar o som">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="#4e8f33"/>
         <g class="ondas" stroke="#4e8f33" stroke-width="2" stroke-linecap="round">
@@ -281,32 +326,106 @@
   </div>
   <div id="barraTempoFundo"><div id="barraTempo"></div></div>
 
-  <div id="grade" role="group" aria-label="Grade de buracos do jardim"></div>
+  <div id="grade" role="group" data-t-nome="grade" aria-label="Grade de buracos do jardim"></div>
   <div id="flashErro" aria-hidden="true"></div>
 
   <!-- tela inicial -->
   <section class="tela" id="telaInicio">
     <h1 class="titulo">ACERTA O<br><span class="destaque">BICHINHO</span></h1>
-    <img class="mascote-tela" id="inicioMascote" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mascote chibi feliz segurando um café">
-    <p class="explicacao">Os bichinhos vão pular dos buracos do jardim. Toque neles rapidinho para pontuar — mas cuidado: <strong>não acerte na mascote!</strong></p>
+    <img class="mascote-tela" id="inicioMascote" data-t-alt="altFeliz" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mascote chibi feliz segurando um café">
+    <p class="explicacao" data-t="regras">Os bichinhos vão pular dos buracos do jardim. Toque neles rapidinho para pontuar, mas cuidado: <strong>não acerte a mascote!</strong></p>
     <div class="legenda" id="legenda"></div>
-    <button class="btn-jogar" id="btnJogar" type="button">JOGAR</button>
+    <button class="btn-jogar" id="btnJogar" type="button" data-t="jogar">JOGAR</button>
+    <a class="link-voltar voltar" href="index.html" data-t="voltar">Voltar aos jogos</a>
   </section>
 
   <!-- tela final -->
   <section class="tela oculta" id="telaFim">
-    <h2 class="titulo" id="fimTitulo">FIM DE JOGO!</h2>
-    <img class="mascote-tela" id="fimMascote" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mascote chibi">
-    <div id="recordeNovo">Novo recorde!</div>
+    <h2 class="titulo" id="fimTitulo"></h2>
+    <img class="mascote-tela" id="fimMascote" data-t-alt="altMascote" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mascote chibi">
+    <div id="recordeNovo" data-t="novoRecorde">Novo recorde!</div>
     <div class="resultado-grade">
-      <div class="resultado destaque"><div class="rotulo">Pontos</div><div class="valor" id="fimPontos">0</div></div>
-      <div class="resultado"><div class="rotulo">Acertos</div><div class="valor" id="fimAcertos">0</div></div>
-      <div class="resultado"><div class="rotulo">Recorde</div><div class="valor" id="fimRecorde">0</div></div>
+      <div class="resultado destaque"><div class="rotulo" data-t="pontos">Pontos</div><div class="valor" id="fimPontos">0</div></div>
+      <div class="resultado"><div class="rotulo" data-t="acertos">Acertos</div><div class="valor" id="fimAcertos">0</div></div>
+      <div class="resultado"><div class="rotulo" data-t="recorde">Recorde</div><div class="valor" id="fimRecorde">0</div></div>
     </div>
-    <button class="btn-jogar" id="btnDeNovo" type="button">JOGAR DE NOVO</button>
+    <button class="btn-jogar" id="btnDeNovo" type="button" data-t="deNovo">JOGAR DE NOVO</button>
+    <a class="link-voltar voltar" href="index.html" data-t="voltar">Voltar aos jogos</a>
   </section>
 </div>
 
+<script src="assets/js/jogos.js"></script>
+<script>
+/* Textos do jogo nos três idiomas */
+Dannia.usar({
+  pt: {
+    pontos: "Pontos",
+    tempo: "Tempo",
+    acertos: "Acertos",
+    recorde: "Recorde",
+    desligarSom: "Desligar o som",
+    ligarSom: "Ligar o som",
+    grade: "Grade de buracos do jardim",
+    buraco: "Buraco",
+    altFeliz: "Mascote chibi feliz segurando um café",
+    altMascote: "Mascote chibi",
+    regras: "Os bichinhos vão pular dos buracos do jardim. Toque neles rapidinho para pontuar, mas cuidado: <strong>não acerte a mascote!</strong>",
+    dourado: "Café dourado",
+    naoAcerte: "Não acerte nela!",
+    jogar: "JOGAR",
+    deNovo: "JOGAR DE NOVO",
+    novoRecorde: "Novo recorde!",
+    fimRecorde: "VOCÊ <span class=\"destaque\">ARRASOU!</span>",
+    fimBem: "MUITO <span class=\"destaque\">BEM!</span>",
+    fimCoitada: "AI, <span class=\"destaque\">COITADA!</span>",
+    fim: "FIM DE <span class=\"destaque\">JOGO!</span>"
+  },
+  it: {
+    pontos: "Punti",
+    tempo: "Tempo",
+    acertos: "Colpiti",
+    recorde: "Record",
+    desligarSom: "Disattiva l'audio",
+    ligarSom: "Attiva l'audio",
+    grade: "Griglia di buche del giardino",
+    buraco: "Buca",
+    altFeliz: "Mascotte chibi felice con un caffè in mano",
+    altMascote: "Mascotte chibi",
+    regras: "Gli animaletti spuntano dalle buche del giardino. Toccali in fretta per fare punti, ma attenzione: <strong>non colpire la mascotte!</strong>",
+    dourado: "Caffè dorato",
+    naoAcerte: "Non colpirla!",
+    jogar: "GIOCA",
+    deNovo: "GIOCA ANCORA",
+    novoRecorde: "Nuovo record!",
+    fimRecorde: "CHE <span class=\"destaque\">FORZA!</span>",
+    fimBem: "MOLTO <span class=\"destaque\">BENE!</span>",
+    fimCoitada: "AHI, <span class=\"destaque\">POVERINA!</span>",
+    fim: "FINE <span class=\"destaque\">PARTITA!</span>"
+  },
+  en: {
+    pontos: "Score",
+    tempo: "Time",
+    acertos: "Hits",
+    recorde: "Best",
+    desligarSom: "Turn sound off",
+    ligarSom: "Turn sound on",
+    grade: "Grid of garden holes",
+    buraco: "Hole",
+    altFeliz: "Happy chibi mascot holding a coffee",
+    altMascote: "Chibi mascot",
+    regras: "Little critters pop out of the garden holes. Tap them quickly to score, but watch out: <strong>don't hit the mascot!</strong>",
+    dourado: "Golden coffee",
+    naoAcerte: "Don't hit her!",
+    jogar: "PLAY",
+    deNovo: "PLAY AGAIN",
+    novoRecorde: "New record!",
+    fimRecorde: "YOU <span class=\"destaque\">ROCKED IT!</span>",
+    fimBem: "WELL <span class=\"destaque\">DONE!</span>",
+    fimCoitada: "OUCH, <span class=\"destaque\">POOR GIRL!</span>",
+    fim: "GAME <span class=\"destaque\">OVER!</span>"
+  }
+});
+</script>
 <script>
 (function () {
   "use strict";
@@ -382,8 +501,8 @@
     '<span class="item">' + DESENHOS.blob + '+10</span>' +
     '<span class="item">' + DESENHOS.cogumelo + '+10</span>' +
     '<span class="item">' + DESENHOS.abelha + '+10</span>' +
-    '<span class="item">' + DESENHOS.cafe + 'Café dourado +50</span>' +
-    '<span class="item perigo"><img src="' + SPRITES.normal + '" alt="">Não acerte nela! −30</span>';
+    '<span class="item">' + DESENHOS.cafe + Dannia.t("dourado") + ' +50</span>' +
+    '<span class="item perigo"><img src="' + SPRITES.normal + '" alt="">' + Dannia.t("naoAcerte") + ' −30</span>';
 
   /* flores decorativas espalhadas (posições fixas, fora da grade central) */
   var palco = document.getElementById("palco");
@@ -432,7 +551,7 @@
   btnSom.addEventListener("click", function () {
     somLigado = !somLigado;
     btnSom.classList.toggle("mudo", !somLigado);
-    btnSom.setAttribute("aria-label", somLigado ? "Desligar o som" : "Ligar o som");
+    btnSom.setAttribute("aria-label", somLigado ? Dannia.t("desligarSom") : Dannia.t("ligarSom"));
     if (somLigado) { garantirAudio(); sons.tick(); }
   });
 
@@ -444,7 +563,7 @@
     cel.className = "celula";
     cel.setAttribute("role", "button");
     cel.setAttribute("tabindex", "0");
-    cel.setAttribute("aria-label", "Buraco " + (i + 1));
+    cel.setAttribute("aria-label", Dannia.t("buraco") + " " + (i + 1));
     cel.innerHTML = '<div class="buraco-fundo"></div><div class="recorte"><div class="personagem"></div></div><div class="buraco-frente"></div>';
     grade.appendChild(cel);
     celulas.push({
@@ -475,7 +594,7 @@
   /* ---------- estado do jogo ---------- */
   var DURACAO = 45;
   var jogando = false;
-  var pontos = 0, combo = 0, acertos = 0, mascoteAcertos = 0, recorde = 0;
+  var pontos = 0, combo = 0, acertos = 0, mascoteAcertos = 0, recorde = Dannia.lerRecorde("acerta-o-bichinho");
   var tempoRestante = DURACAO, ultimoTick = -1;
   var timerSpawn = null, timerRelogio = null, proximoId = 1;
   var ultimoMascoteEm = -9999, inicioRodada = 0;
@@ -720,7 +839,7 @@
       }
     });
     var novoRecorde = pontos > recorde;
-    if (novoRecorde) recorde = pontos;
+    if (novoRecorde) { recorde = pontos; Dannia.guardarRecorde("acerta-o-bichinho", recorde); }
     document.getElementById("fimPontos").textContent = pontos;
     document.getElementById("fimAcertos").textContent = acertos;
     document.getElementById("fimRecorde").textContent = recorde;
@@ -728,16 +847,16 @@
     var titulo = document.getElementById("fimTitulo");
     var img = document.getElementById("fimMascote");
     if (novoRecorde && pontos > 0) {
-      titulo.innerHTML = 'VOCÊ <span class="destaque">ARRASOU!</span>';
+      titulo.innerHTML = Dannia.t("fimRecorde");
       img.src = SPRITES.feliz;
     } else if (pontos >= 250) {
-      titulo.innerHTML = 'MUITO <span class="destaque">BEM!</span>';
+      titulo.innerHTML = Dannia.t("fimBem");
       img.src = SPRITES.feliz;
     } else if (mascoteAcertos >= 3) {
-      titulo.innerHTML = 'AI, <span class="destaque">COITADA!</span>';
+      titulo.innerHTML = Dannia.t("fimCoitada");
       img.src = SPRITES.tonta;
     } else {
-      titulo.innerHTML = 'FIM DE <span class="destaque">JOGO!</span>';
+      titulo.innerHTML = Dannia.t("fim");
       img.src = SPRITES.normal;
     }
     sons.fim();

@@ -6,10 +6,9 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Cobrinha do Café</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
+  @font-face { font-family: "Fredoka"; font-weight: 500 700; font-display: swap; src: url(assets/fontes/fredoka.woff2) format("woff2"); }
+  @font-face { font-family: "Nunito"; font-weight: 600 800; font-display: swap; src: url(assets/fontes/nunito.woff2) format("woff2"); }
   :root{
     --page1:#f8ecdb; --page2:#f0dcc0;
     --ink:#4a2a17; --ink-soft:#8a6242;
@@ -159,6 +158,33 @@
   @media (prefers-reduced-motion: reduce){
     .pill.pop .val, #new-record{animation:none;}
   }
+  a.icon-btn{text-decoration:none;}
+  .icon-btn{flex:none;}
+  .icon-btn svg{width:22px; height:22px; display:block;}
+  /* ---------- Telas pequenas: tudo inteiro ---------- */
+  @media (max-width:430px){
+    #hud{gap:5px;}
+    #hud .spacer{flex:1 1 0;}
+    .pill{gap:5px; padding:6px 9px 6px 8px;}
+    .icon-btn{width:42px;}
+  }
+  @media (max-width:375px){ .pill .ico{display:none;} }
+  @media (max-height:600px){ .card{padding:10px 18px 14px;} .card img.mascot{height:104px;} }
+  /* celular deitado: mascote de um lado, texto e botão do outro */
+  @media (max-height:480px) and (orientation:landscape){
+    .overlay{padding:58px 10px 6px;}
+    .card{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:18px; justify-items:center; align-content:center; max-width:600px; padding:8px 18px 14px;}
+    .card > *{grid-column:2;}
+    .card img.mascot{grid-column:1; grid-row:1 / span 7; height:170px; max-width:none; align-self:center;}
+    .card h1{font-size:28px;}
+    .card h2{font-size:25px;}
+    .card p{margin:2px 0 6px; font-size:14.5px; line-height:1.35;}
+    .rules{margin-bottom:8px;}
+    .rules span{font-size:12.5px; padding:3px 9px;}
+    .final-score{font-size:38px;}
+    #new-record{margin:4px 0 0;}
+    .big-btn{min-height:48px; padding:8px 40px;}
+  }
 </style>
 </head>
 <body>
@@ -166,71 +192,165 @@
   <header id="hud">
     <div class="pill" id="score-pill" aria-live="polite">
       <span class="ico" aria-hidden="true">☕</span>
-      <span><small>Pontos</small><span class="val" id="score">0</span></span>
+      <span><small data-t="pontos">Pontos</small><span class="val" id="score">0</span></span>
     </div>
     <div class="pill">
       <span class="ico" aria-hidden="true">🏆</span>
-      <span><small>Recorde</small><span class="val" id="best">0</span></span>
+      <span><small data-t="recorde">Recorde</small><span class="val" id="best">0</span></span>
     </div>
     <div class="spacer"></div>
-    <button class="icon-btn" id="btn-pause" aria-label="Pausar" disabled>⏸️</button>
-    <button class="icon-btn" id="btn-mute" aria-label="Silenciar sons">🔊</button>
+    <a class="icon-btn voltar" href="index.html" data-t-nome="voltar" aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11.4h2.7V20.3h5V14.6h3v5.7h5v-8.9h2.7z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+    <button class="icon-btn" id="btn-pause" data-t-nome="pausar" aria-label="Pausar" disabled>⏸️</button>
+    <button class="icon-btn" id="btn-mute" data-t-nome="silenciar" aria-label="Silenciar sons">🔊</button>
   </header>
 
   <div id="board-wrap">
-    <canvas id="board" aria-label="Tabuleiro da Cobrinha do Café"></canvas>
-    <div id="golden-toast">✨ Café dourado! Corre! ✨</div>
+    <canvas id="board" data-t-nome="tabuleiro" aria-label="Tabuleiro da Cobrinha do Café"></canvas>
+    <div id="golden-toast" data-t="dourado">✨ Café dourado! Corre! ✨</div>
   </div>
 
   <div id="controls">
-    <div id="dpad" aria-label="Botões de direção">
-      <button id="btn-up" data-dir="up" aria-label="Mover para cima">▲</button>
-      <button id="btn-left" data-dir="left" aria-label="Mover para a esquerda">◀</button>
-      <button id="btn-down" data-dir="down" aria-label="Mover para baixo">▼</button>
-      <button id="btn-right" data-dir="right" aria-label="Mover para a direita">▶</button>
+    <div id="dpad" role="group" data-t-nome="direcoes" aria-label="Botões de direção">
+      <button id="btn-up" data-dir="up" data-t-nome="cima" aria-label="Mover para cima">▲</button>
+      <button id="btn-left" data-dir="left" data-t-nome="esquerda" aria-label="Mover para a esquerda">◀</button>
+      <button id="btn-down" data-dir="down" data-t-nome="baixo" aria-label="Mover para baixo">▼</button>
+      <button id="btn-right" data-dir="right" data-t-nome="direita" aria-label="Mover para a direita">▶</button>
     </div>
-    <div id="hint">Setas ou WASD para mover · Espaço pausa · coma os cafés e não bata nas paredes!</div>
+    <div id="hint" data-t="dica">Setas ou WASD para mover · Espaço pausa · coma os cafés e não bata nas paredes!</div>
   </div>
 
   <!-- Tela de início -->
   <div class="overlay" id="overlay-start">
     <div class="card">
-      <img class="mascot" id="img-start" alt="Mascote chibi feliz segurando um café" />
+      <img class="mascot" id="img-start" data-t-alt="altFeliz" alt="Mascote chibi feliz segurando um café" />
       <h1>COBRINHA<br/>DO <span class="cafe">CAFÉ</span></h1>
-      <p>Guie a mascote, coma os cafés para crescer<br/>e não bata na parede nem no próprio rabo!</p>
+      <p data-t="regras">Guie a mascote, coma os cafés para crescer<br/>e não bata na parede nem no próprio rabo!</p>
       <div class="rules">
-        <span>☕ Café = 10 pontos</span>
-        <span>✨ Dourado = 50</span>
-        <span>👆 Deslize ou use as setas</span>
+        <span data-t="regra1">☕ Café = 10 pontos</span>
+        <span data-t="regra2">✨ Dourado = 50</span>
+        <span data-t="regra3">👆 Deslize ou use as setas</span>
       </div>
-      <button class="big-btn" id="btn-play">JOGAR</button>
+      <button class="big-btn" id="btn-play" data-t="jogar">JOGAR</button>
     </div>
   </div>
 
   <!-- Pausa -->
   <div class="overlay" id="overlay-pause" hidden>
     <div class="card">
-      <img class="mascot" id="img-pause" alt="Mascote chibi esperando" />
-      <h2>Pausado ☕</h2>
-      <p>Respira, toma um gole…<br/>quando quiser, a gente continua.</p>
-      <button class="big-btn" id="btn-resume">CONTINUAR</button>
+      <img class="mascot" id="img-pause" data-t-alt="altNormal" alt="Mascote chibi esperando" />
+      <h2 data-t="pausado">Pausado ☕</h2>
+      <p data-t="pausaTexto">Respire, tome um gole…<br/>quando quiser, a gente continua.</p>
+      <button class="big-btn" id="btn-resume" data-t="continuar">CONTINUAR</button>
     </div>
   </div>
 
   <!-- Fim de jogo -->
   <div class="overlay" id="overlay-over" hidden>
     <div class="card">
-      <img class="mascot" id="img-over" alt="Mascote chibi tonta, com estrelinhas na cabeça" />
-      <h2>Fim de jogo!</h2>
-      <div class="final-label">Pontos</div>
+      <img class="mascot" id="img-over" data-t-alt="altTonta" alt="Mascote chibi tonta, com estrelinhas na cabeça" />
+      <h2 data-t="fim">Fim de jogo!</h2>
+      <div class="final-label" data-t="pontos">Pontos</div>
       <div class="final-score" id="final-score">0</div>
-      <div><span id="new-record">🏆 Novo recorde!</span></div>
-      <p id="final-best">Recorde da sessão: 0</p>
-      <button class="big-btn" id="btn-again">JOGAR DE NOVO</button>
+      <div><span id="new-record" data-t="novoRecorde">🏆 Novo recorde!</span></div>
+      <p id="final-best"></p>
+      <button class="big-btn" id="btn-again" data-t="deNovo">JOGAR DE NOVO</button>
     </div>
   </div>
 </div>
 
+<script src="assets/js/jogos.js"></script>
+<script>
+/* Textos do jogo nos três idiomas */
+Dannia.usar({
+  pt: {
+    pontos: "Pontos",
+    recorde: "Recorde",
+    pausar: "Pausar",
+    silenciar: "Silenciar sons",
+    ativar: "Ativar sons",
+    tabuleiro: "Tabuleiro da Cobrinha do Café",
+    dourado: "✨ Café dourado! Corre! ✨",
+    direcoes: "Botões de direção",
+    cima: "Mover para cima",
+    esquerda: "Mover para a esquerda",
+    baixo: "Mover para baixo",
+    direita: "Mover para a direita",
+    dica: "Setas ou WASD para mover · Espaço pausa · coma os cafés e não bata nas paredes!",
+    altFeliz: "Mascote chibi feliz segurando um café",
+    altNormal: "Mascote chibi esperando",
+    altTonta: "Mascote chibi tonta, com estrelinhas na cabeça",
+    regras: "Guie a mascote, coma os cafés para crescer<br>e não bata na parede nem no próprio rabo!",
+    regra1: "☕ Café = 10 pontos",
+    regra2: "✨ Dourado = 50",
+    regra3: "👆 Deslize ou use as setas",
+    jogar: "JOGAR",
+    pausado: "Pausado ☕",
+    pausaTexto: "Respire, tome um gole…<br>quando quiser, a gente continua.",
+    continuar: "CONTINUAR",
+    fim: "Fim de jogo!",
+    novoRecorde: "🏆 Novo recorde!",
+    deNovo: "JOGAR DE NOVO"
+  },
+  it: {
+    pontos: "Punti",
+    recorde: "Record",
+    pausar: "Metti in pausa",
+    silenciar: "Disattiva l'audio",
+    ativar: "Attiva l'audio",
+    tabuleiro: "Tabellone di Cobrinha do Café",
+    dourado: "✨ Caffè dorato! Corri! ✨",
+    direcoes: "Pulsanti di direzione",
+    cima: "Muovi in su",
+    esquerda: "Muovi a sinistra",
+    baixo: "Muovi in giù",
+    direita: "Muovi a destra",
+    dica: "Frecce o WASD per muoverti · Spazio per la pausa · mangia i caffè e non sbattere contro i muri!",
+    altFeliz: "Mascotte chibi felice con un caffè in mano",
+    altNormal: "Mascotte chibi in attesa",
+    altTonta: "Mascotte chibi stordita, con le stelline intorno alla testa",
+    regras: "Guida la mascotte, mangia i caffè per crescere<br>e non sbattere contro i muri né contro la tua coda!",
+    regra1: "☕ Caffè = 10 punti",
+    regra2: "✨ Dorato = 50",
+    regra3: "👆 Scorri il dito o usa le frecce",
+    jogar: "GIOCA",
+    pausado: "In pausa ☕",
+    pausaTexto: "Respira, bevi un sorso…<br>quando vuoi, si riparte.",
+    continuar: "CONTINUA",
+    fim: "Fine partita!",
+    novoRecorde: "🏆 Nuovo record!",
+    deNovo: "GIOCA ANCORA"
+  },
+  en: {
+    pontos: "Score",
+    recorde: "Best",
+    pausar: "Pause",
+    silenciar: "Mute sounds",
+    ativar: "Unmute sounds",
+    tabuleiro: "Cobrinha do Café board",
+    dourado: "✨ Golden coffee! Hurry! ✨",
+    direcoes: "Direction buttons",
+    cima: "Move up",
+    esquerda: "Move left",
+    baixo: "Move down",
+    direita: "Move right",
+    dica: "Arrows or WASD to move · Space to pause · eat the coffees and don't hit the walls!",
+    altFeliz: "Happy chibi mascot holding a coffee",
+    altNormal: "Chibi mascot waiting",
+    altTonta: "Dizzy chibi mascot with little stars around her head",
+    regras: "Guide the mascot, eat the coffees to grow<br>and don't hit the walls or your own tail!",
+    regra1: "☕ Coffee = 10 points",
+    regra2: "✨ Golden = 50",
+    regra3: "👆 Swipe or use the arrow keys",
+    jogar: "PLAY",
+    pausado: "Paused ☕",
+    pausaTexto: "Breathe, take a sip…<br>we'll go on whenever you like.",
+    continuar: "RESUME",
+    fim: "Game over!",
+    novoRecorde: "🏆 New record!",
+    deNovo: "PLAY AGAIN"
+  }
+});
+</script>
 <script>
 "use strict";
 /* ================= Imagens da mascote (assets/img/mascote) ================= */
@@ -265,7 +385,7 @@ var state = "menu";            // menu | playing | paused | dying | over
 var snake = [], prevSnake = [];
 var dir = DIRS.right, queue = [];
 var coffee = null, golden = null, goldenUntil = 0;
-var score = 0, best = 0, coffees = 0, pendingGrow = 0;
+var score = 0, best = Dannia.lerRecorde("cobrinha-do-cafe"), coffees = 0, pendingGrow = 0;
 var speed = 6.5;               // células por segundo
 var acc = 0, lastTs = 0, face = "normal", happyUntil = 0, dieAt = 0;
 var particles = [], floaters = [];
@@ -435,8 +555,9 @@ function gameOver(){
   face = "tonta";
   newRecord = score > bestAtStart && score > 0;
   if (score > best) best = score;
+  if (newRecord) Dannia.guardarRecorde("cobrinha-do-cafe", best);
   document.getElementById("final-score").textContent = score;
-  document.getElementById("final-best").textContent = "Recorde da sessão: " + best;
+  document.getElementById("final-best").textContent = Dannia.t("recorde") + ": " + best;
   document.getElementById("new-record").classList.toggle("show", newRecord);
   document.getElementById("overlay-over").hidden = false;
   updateHUD(false);
@@ -500,7 +621,7 @@ document.getElementById("btn-pause").addEventListener("click", function(){
 document.getElementById("btn-mute").addEventListener("click", function(){
   muted = !muted;
   this.textContent = muted ? "🔇" : "🔊";
-  this.setAttribute("aria-label", muted ? "Ativar sons" : "Silenciar sons");
+  this.setAttribute("aria-label", muted ? Dannia.t("ativar") : Dannia.t("silenciar"));
   if (!muted) { ensureAudio(); sndClick(); }
 });
 document.addEventListener("visibilitychange", function(){

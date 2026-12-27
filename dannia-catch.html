@@ -6,10 +6,9 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>Dannia Catch</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
     <style>
+      @font-face { font-family: "Luckiest Guy"; font-weight: 400; font-display: swap; src: url(assets/fontes/luckiest-guy.woff2) format("woff2"); }
+      @font-face { font-family: "Space Grotesk"; font-weight: 600 700; font-display: swap; src: url(assets/fontes/space-grotesk.woff2) format("woff2"); }
       :root {
         --yellow: #ffdd46;
         --ink: #000;
@@ -420,6 +419,79 @@
       @media (prefers-reduced-motion: reduce) {
         .field.shake, .pill.timer.danger { animation: none; }
       }
+      a.round-btn { color: inherit; }
+
+      /* ---------- telas pequenas: tudo inteiro, sem rolar ---------- */
+      @media (max-width: 600px) {
+        header, .head-btns { gap: 7px; }
+        .brand { font-size: clamp(20px, 6.8vw, 40px); }
+        .overlay { position: fixed; top: 64px; padding: 4px 14px 14px; }
+      }
+      @media (max-width: 600px) and (max-height: 640px) {
+        .round-btn { width: 42px; height: 42px; min-height: 42px; }
+        .overlay { top: 56px; }
+        .card { padding: 9px 14px 11px; }
+        .card .sprite-big { height: 76px; }
+        .card .sprite-over { height: 52px; }
+        .card h2 { font-size: 26px; }
+        .card p { font-size: 13.5px; }
+        .chips { gap: 6px; margin: 6px 0 2px; }
+        .chip { font-size: 13px; padding: 2px 9px 2px 4px; }
+        .chip svg { width: 22px; height: 22px; }
+        .final-score { font-size: 36px; }
+        .rank { font-size: 20px; -webkit-text-stroke-width: .7px; }
+      }
+      @media (max-height: 640px), (min-width: 601px) and (max-height: 900px) {
+        #overOverlay .card { display: grid; grid-template-columns: 1.7fr 1fr; column-gap: 10px; justify-items: center; }
+        #overOverlay .card > * { grid-column: 1 / -1; }
+        #overOverlay .stats { width: 100%; }
+        #overOverlay .card > #againBtn { grid-column: 1; font-size: 21px; }
+        #overOverlay .card > #menuBtn2 { grid-column: 2; margin-top: 11px; }
+      }
+      @media (min-width: 601px) and (max-height: 900px) {
+        #overOverlay .card { max-width: 480px; }
+        #overOverlay .stats { grid-template-columns: repeat(4, 1fr); }
+        #overOverlay .stat .l { font-size: 10.5px; letter-spacing: .02em; }
+      }
+      /* celular deitado: placar à esquerda, jogo à direita */
+      @media (max-height: 480px) and (orientation: landscape) {
+        .wrap { max-width: none; display: grid; grid-template-columns: 216px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; row-gap: 10px; }
+        header { flex-wrap: wrap; }
+        .hud { gap: 6px; }
+        .pill { padding: 5px 4px 6px; }
+        .pill .lab { font-size: 10px; letter-spacing: .06em; }
+        .subhud { flex-wrap: wrap; align-content: flex-start; }
+        .turbo-box { flex: 1 1 100%; }
+        .field { grid-column: 2; grid-row: 1 / -1; min-height: 0; }
+        .overlay { position: absolute; top: 0; padding: 8px; }
+        .card { max-width: 540px; padding: 10px 16px 12px; }
+        #startOverlay .card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+        #startOverlay .card > * { grid-column: 2; }
+        #startOverlay .card > .sprite-big { grid-column: 1; grid-row: 1 / span 6; height: 150px; }
+        #overOverlay .card .sprite-over { height: 46px; }
+        #overOverlay .card h2 { font-size: 25px; }
+        #overOverlay .final-score { font-size: 32px; }
+        #overOverlay .rank { font-size: 19px; -webkit-text-stroke-width: .7px; }
+        #pauseOverlay .card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+        #pauseOverlay .card > * { grid-column: 1 / -1; }
+        #pauseOverlay .card > .ghost-btn { grid-column: auto; }
+      }
+      @media (max-height: 380px) and (orientation: landscape) {
+        .wrap { grid-template-columns: 196px minmax(0, 1fr); }
+        .overlay { padding: 4px; }
+        .card { padding: 7px 12px 10px; }
+        #startOverlay .card > .sprite-big { height: 112px; }
+        .card h2 { font-size: 24px; }
+        .card p { font-size: 13.5px; line-height: 1.25; }
+        .chips { gap: 5px; margin: 5px 0 1px; }
+        .chip { font-size: 12.5px; padding: 1px 8px 1px 3px; }
+        .chip svg { width: 20px; height: 20px; }
+        .big-btn, #overOverlay .card > #menuBtn2 { margin-top: 8px; }
+        .big-btn { min-height: 46px; }
+        #startOverlay .hint { display: none; }
+        #overOverlay .card .sprite-over { height: 38px; }
+        .stats { margin-top: 5px; }
+      }
     </style>
   </head>
   <body>
@@ -427,15 +499,16 @@
       <header>
         <div class="brand"><span class="b1">DANNIA</span> <span class="b2">CATCH</span></div>
         <div class="head-btns">
-          <button class="round-btn" id="muteBtn" type="button" aria-label="Som ligado"></button>
-          <button class="round-btn dim" id="pauseBtn" type="button" aria-label="Pausar"></button>
+          <a class="round-btn voltar" href="index.html" data-t-nome="voltar" aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11.4h2.7V20.3h5V14.6h3v5.7h5v-8.9h2.7z" fill="#000" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+          <button class="round-btn" id="muteBtn" type="button" data-t-nome="somLigado" aria-label="Som ligado"></button>
+          <button class="round-btn dim" id="pauseBtn" type="button" data-t-nome="pausar" aria-label="Pausar"></button>
         </div>
       </header>
 
       <div class="hud">
-        <div class="pill score" id="scorePill"><div class="lab">Pontos</div><div class="val" id="scoreVal">0</div></div>
+        <div class="pill score" id="scorePill"><div class="lab" data-t="pontos">Pontos</div><div class="val" id="scoreVal">0</div></div>
         <div class="pill combo" id="comboPill"><div class="lab">Combo</div><div class="val" id="comboVal">x1</div></div>
-        <div class="pill timer" id="timerPill"><div class="lab">Tempo</div><div class="val" id="timerVal">45</div></div>
+        <div class="pill timer" id="timerPill"><div class="lab" data-t="tempo">Tempo</div><div class="val" id="timerVal">45</div></div>
       </div>
 
       <div class="subhud">
@@ -446,62 +519,188 @@
           </span>
           <div class="turbo-track"><div class="turbo-fill" id="turboFill"></div></div>
         </div>
-        <div class="lives" id="lives" aria-label="Vidas"></div>
-        <div class="tag">BEST<b id="bestVal">0</b></div>
-        <div class="tag level">LEVEL<b id="levelVal">1</b></div>
+        <div class="lives" id="lives" role="img" data-t-nome="vidas" aria-label="Vidas"></div>
+        <div class="tag"><span data-t="recorde">RECORDE</span><b id="bestVal">0</b></div>
+        <div class="tag level"><span data-t="nivel">NÍVEL</span><b id="levelVal">1</b></div>
       </div>
 
       <div class="field" id="field">
         <div class="ground"></div>
-        <img class="char" id="char" alt="Mascote chibi da Dannia" draggable="false" />
+        <img class="char" id="char" data-t-alt="altMascote" alt="Mascote chibi da Dannia" draggable="false" />
         <div class="flash" id="flash"></div>
 
         <div class="overlay" id="startOverlay">
           <div class="card">
-            <img class="sprite-big" id="startSprite" alt="Mascote chibi da Dannia comemorando com um café" draggable="false" />
-            <h2>Apanha os cafés!</h2>
-            <p>Desliza a Dannia, apanha os cafés e foge das bombas. Tens 45 segundos e 3 vidas.</p>
+            <img class="sprite-big" id="startSprite" data-t-alt="altCafe" alt="Mascote chibi da Dannia comemorando com um café" draggable="false" />
+            <h2 data-t="titulo">Pegue os cafés!</h2>
+            <p data-t="regras">Deslize a Dannia, pegue os cafés e fuja das bombas. Você tem 45 segundos e 3 vidas.</p>
             <div class="chips">
               <span class="chip" data-chip="cup">+10</span>
               <span class="chip gold-chip" data-chip="gold">+30</span>
-              <span class="chip bomb-chip" data-chip="bomb">−1 vida</span>
+              <span class="chip bomb-chip" data-chip="bomb"><span data-t="menosVida">−1 vida</span></span>
             </div>
-            <p>Enche a barra para o TURBO: pontos em dobro, tudo mais rápido.</p>
-            <button class="big-btn" id="playBtn" type="button">PLAY</button>
-            <p class="hint">Arrasta o dedo, move o mouse ou usa as setas ← →</p>
+            <p data-t="turbo">Encha a barra do TURBO: pontos em dobro e tudo mais rápido.</p>
+            <button class="big-btn" id="playBtn" type="button" data-t="jogar">JOGAR</button>
+            <p class="hint" data-t="dica">Arraste o dedo, mova o mouse ou use as setas ← →</p>
           </div>
         </div>
 
         <div class="overlay" id="pauseOverlay" hidden>
           <div class="card">
-            <h2>PAUSA</h2>
-            <p>Respira. O café espera.</p>
-            <button class="big-btn" id="resumeBtn" type="button">CONTINUAR</button>
-            <button class="ghost-btn" id="restartBtn" type="button">Recomeçar</button>
-            <button class="ghost-btn" id="menuBtn" type="button">Menu</button>
+            <h2 data-t="pausa">PAUSA</h2>
+            <p data-t="pausaTexto">Respire. O café espera.</p>
+            <button class="big-btn" id="resumeBtn" type="button" data-t="continuar">CONTINUAR</button>
+            <button class="ghost-btn" id="restartBtn" type="button" data-t="recomecar">Recomeçar</button>
+            <button class="ghost-btn" id="menuBtn" type="button" data-t="menu">Menu</button>
           </div>
         </div>
 
         <div class="overlay" id="overOverlay" hidden>
           <div class="card">
-            <img class="sprite-big sprite-over" id="overSprite" alt="Mascote chibi da Dannia tonta" draggable="false" />
-            <h2 id="overTitle">ACABOU O TEMPO!</h2>
-            <div class="rank" id="rankTxt">Rainha do café</div>
+            <img class="sprite-big sprite-over" id="overSprite" data-t-alt="altTonta" alt="Mascote chibi da Dannia tonta" draggable="false" />
+            <h2 id="overTitle"></h2>
+            <div class="rank" id="rankTxt"></div>
             <div class="final-score" id="finalScore">0</div>
-            <div><span class="new-best" id="newBest" hidden>NOVO RECORDE!</span></div>
+            <div><span class="new-best" id="newBest" data-t="novoRecorde" hidden>NOVO RECORDE!</span></div>
             <div class="stats">
-              <div class="stat"><div class="n" id="stCups">0</div><div class="l">Cafés</div></div>
-              <div class="stat"><div class="n" id="stGold">0</div><div class="l">Dourados</div></div>
-              <div class="stat"><div class="n" id="stCombo">x1</div><div class="l">Maior combo</div></div>
-              <div class="stat"><div class="n" id="stBombs">0</div><div class="l">Bombas</div></div>
+              <div class="stat"><div class="n" id="stCups">0</div><div class="l" data-t="cafes">Cafés</div></div>
+              <div class="stat"><div class="n" id="stGold">0</div><div class="l" data-t="dourados">Dourados</div></div>
+              <div class="stat"><div class="n" id="stCombo">x1</div><div class="l" data-t="maiorCombo">Maior combo</div></div>
+              <div class="stat"><div class="n" id="stBombs">0</div><div class="l" data-t="bombas">Bombas</div></div>
             </div>
-            <button class="big-btn" id="againBtn" type="button">JOGAR DE NOVO</button>
-            <button class="ghost-btn" id="menuBtn2" type="button">Menu</button>
+            <button class="big-btn" id="againBtn" type="button" data-t="deNovo">JOGAR DE NOVO</button>
+            <button class="ghost-btn" id="menuBtn2" type="button" data-t="menu">Menu</button>
           </div>
         </div>
       </div>
     </div>
 
+    <script src="assets/js/jogos.js"></script>
+    <script>
+    /* Textos do jogo nos três idiomas */
+    Dannia.usar({
+      pt: {
+        pontos: "Pontos",
+        tempo: "Tempo",
+        vidas: "Vidas",
+        recorde: "RECORDE",
+        nivel: "NÍVEL",
+        somLigado: "Som ligado",
+        somDesligado: "Som desligado",
+        pausar: "Pausar",
+        continuarNome: "Continuar",
+        altMascote: "Mascote chibi da Dannia",
+        altCafe: "Mascote chibi da Dannia comemorando com um café",
+        altTonta: "Mascote chibi da Dannia tonta",
+        titulo: "Pegue os cafés!",
+        regras: "Deslize a Dannia, pegue os cafés e fuja das bombas. Você tem 45 segundos e 3 vidas.",
+        menosVida: "−1 vida",
+        turbo: "Encha a barra do TURBO: pontos em dobro e tudo mais rápido.",
+        jogar: "JOGAR",
+        dica: "Arraste o dedo, mova o mouse ou use as setas ← →",
+        pausa: "PAUSA",
+        pausaTexto: "Respire. O café espera.",
+        continuar: "CONTINUAR",
+        recomecar: "Recomeçar",
+        menu: "Menu",
+        tempoFim: "ACABOU O TEMPO!",
+        fim: "FIM DE JOGO!",
+        novoRecorde: "NOVO RECORDE!",
+        cafes: "Cafés",
+        dourados: "Dourados",
+        maiorCombo: "Maior combo",
+        bombas: "Bombas",
+        deNovo: "JOGAR DE NOVO",
+        ai: "AI!",
+        vai: "VAI!",
+        rank5: "DANNIA SUPREMA",
+        rank4: "Lenda do espresso",
+        rank3: "Rainha do café",
+        rank2: "Barista em formação",
+        rank1: "Aquecendo a máquina…"
+      },
+      it: {
+        pontos: "Punti",
+        tempo: "Tempo",
+        vidas: "Vite",
+        recorde: "RECORD",
+        nivel: "LIVELLO",
+        somLigado: "Audio attivo",
+        somDesligado: "Audio disattivato",
+        pausar: "Metti in pausa",
+        continuarNome: "Continua",
+        altMascote: "Mascotte chibi di Dannia",
+        altCafe: "Mascotte chibi di Dannia che festeggia con un caffè",
+        altTonta: "Mascotte chibi di Dannia stordita",
+        titulo: "Prendi i caffè!",
+        regras: "Sposta Dannia, prendi i caffè e schiva le bombe. Hai 45 secondi e 3 vite.",
+        menosVida: "−1 vita",
+        turbo: "Riempi la barra TURBO: punti doppi e tutto più veloce.",
+        jogar: "GIOCA",
+        dica: "Trascina il dito, muovi il mouse o usa le frecce ← →",
+        pausa: "PAUSA",
+        pausaTexto: "Respira. Il caffè aspetta.",
+        continuar: "CONTINUA",
+        recomecar: "Ricomincia",
+        menu: "Menu",
+        tempoFim: "TEMPO SCADUTO!",
+        fim: "FINE PARTITA!",
+        novoRecorde: "NUOVO RECORD!",
+        cafes: "Caffè",
+        dourados: "Dorati",
+        maiorCombo: "Combo massima",
+        bombas: "Bombe",
+        deNovo: "GIOCA ANCORA",
+        ai: "AHI!",
+        vai: "VIA!",
+        rank5: "DANNIA SUPREMA",
+        rank4: "Leggenda dell'espresso",
+        rank3: "Regina del caffè",
+        rank2: "Barista in formazione",
+        rank1: "La macchina si scalda…"
+      },
+      en: {
+        pontos: "Score",
+        tempo: "Time",
+        vidas: "Lives",
+        recorde: "BEST",
+        nivel: "LEVEL",
+        somLigado: "Sound on",
+        somDesligado: "Sound off",
+        pausar: "Pause",
+        continuarNome: "Resume",
+        altMascote: "Dannia's chibi mascot",
+        altCafe: "Dannia's chibi mascot celebrating with a coffee",
+        altTonta: "Dannia's chibi mascot feeling dizzy",
+        titulo: "Catch the coffees!",
+        regras: "Slide Dannia, catch the coffees and dodge the bombs. You have 45 seconds and 3 lives.",
+        menosVida: "−1 life",
+        turbo: "Fill the TURBO bar: double points and everything gets faster.",
+        jogar: "PLAY",
+        dica: "Drag your finger, move the mouse or use the ← → keys",
+        pausa: "PAUSED",
+        pausaTexto: "Breathe. The coffee can wait.",
+        continuar: "RESUME",
+        recomecar: "Restart",
+        menu: "Menu",
+        tempoFim: "TIME'S UP!",
+        fim: "GAME OVER!",
+        novoRecorde: "NEW RECORD!",
+        cafes: "Coffees",
+        dourados: "Golden",
+        maiorCombo: "Best combo",
+        bombas: "Bombs",
+        deNovo: "PLAY AGAIN",
+        ai: "OUCH!",
+        vai: "GO!",
+        rank5: "DANNIA SUPREME",
+        rank4: "Espresso legend",
+        rank3: "Coffee queen",
+        rank2: "Barista in training",
+        rank1: "Warming up the machine…"
+      }
+    });
+    </script>
     <script>
       (function () {
         "use strict";
@@ -786,7 +985,7 @@
             setExpr("assustada", 0.95);
             sfx("bomb");
             burst(it.xFrac, yPx, "#E93323");
-            floatText(it.xFrac, yPx - 26, "AI!", "bad");
+            floatText(it.xFrac, yPx - 26, Dannia.t("ai"), "bad");
             flash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease-out" });
             field.classList.remove("shake");
             void field.offsetWidth;
@@ -837,7 +1036,7 @@
           overOverlay.hidden = which !== "over";
           pauseBtn.classList.toggle("dim", !(state === "playing" || state === "countdown"));
           pauseBtn.innerHTML = state === "paused" ? PLAY_SVG : PAUSE_SVG;
-          pauseBtn.setAttribute("aria-label", state === "paused" ? "Continuar" : "Pausar");
+          pauseBtn.setAttribute("aria-label", state === "paused" ? Dannia.t("continuarNome") : Dannia.t("pausar"));
         }
         function startCountdown() {
           resetRun();
@@ -870,11 +1069,11 @@
           showOverlay("start");
         }
         function rankFor(s) {
-          if (s >= 1100) return "DANNIA SUPREMA";
-          if (s >= 750) return "Lenda do espresso";
-          if (s >= 450) return "Rainha do café";
-          if (s >= 200) return "Barista em formação";
-          return "Aquecendo a máquina…";
+          if (s >= 1100) return Dannia.t("rank5");
+          if (s >= 750) return Dannia.t("rank4");
+          if (s >= 450) return Dannia.t("rank3");
+          if (s >= 200) return Dannia.t("rank2");
+          return Dannia.t("rank1");
         }
         function endGame(timeUp) {
           state = "over";
@@ -884,7 +1083,7 @@
           var isBest = score > best;
           if (isBest) { best = score; saveBest(); }
           bestVal.textContent = best;
-          $("overTitle").textContent = timeUp ? "ACABOU O TEMPO!" : "FIM DE JOGO!";
+          $("overTitle").textContent = timeUp ? Dannia.t("tempoFim") : Dannia.t("fim");
           $("rankTxt").textContent = rankFor(score);
           $("newBest").hidden = !isBest;
           $("stCups").textContent = cupsCaught;
@@ -946,7 +1145,7 @@
             if (countT >= 0.65) {
               countT = 0; countStep--;
               if (countStep > 0) { centerPop(String(countStep), "", 620); sfx("beep"); }
-              else if (countStep === 0) { centerPop("VAI!", "go", 560); sfx("go"); }
+              else if (countStep === 0) { centerPop(Dannia.t("vai"), "go", 560); sfx("go"); }
               else { state = "playing"; showOverlay(null); }
             }
             return;
@@ -958,7 +1157,7 @@
           var newLevel = Math.min(6, 1 + Math.floor(elapsed / 9));
           if (newLevel !== level) {
             level = newLevel;
-            centerPop("LEVEL " + level + "!", "", 850);
+            centerPop(Dannia.t("nivel") + " " + level + "!", "", 850);
             sfx("level");
           }
           var sec = Math.ceil(timeLeft);
@@ -1061,7 +1260,7 @@
         muteBtn.addEventListener("click", function () {
           muted = !muted;
           muteBtn.innerHTML = muted ? SOUND_OFF : SOUND_ON;
-          muteBtn.setAttribute("aria-label", muted ? "Som desligado" : "Som ligado");
+          muteBtn.setAttribute("aria-label", muted ? Dannia.t("somDesligado") : Dannia.t("somLigado"));
           if (!muted) { unlockAudio(); sfx("click"); }
         });
 

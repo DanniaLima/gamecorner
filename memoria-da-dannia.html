@@ -6,13 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Memória da Dannia</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <style>
+      @font-face { font-family: "Baloo 2"; font-weight: 600 800; font-display: swap; src: url(assets/fontes/baloo-2.woff2) format("woff2"); }
+      @font-face { font-family: "Nunito"; font-weight: 600 800; font-display: swap; src: url(assets/fontes/nunito.woff2) format("woff2"); }
       :root {
         color-scheme: light dark;
         --bg: #fdf3e7;
@@ -388,22 +384,37 @@
         .card.matched .card-front, .card.shake .card-inner,
         .victory-box, .victory-box img.mascot { animation: none; }
       }
+      a.icon-btn { text-decoration: none; }
+      a.icon-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      @media (max-height: 480px) {
+        .victory-box { padding: 10px 18px 12px; }
+        .victory-box img.mascot { height: 84px; }
+        .victory-box h2 { font-size: 1.6rem; margin-top: 2px; }
+        .victory-stats { margin: 8px 0 10px; }
+        .victory-levels { margin-top: 8px; }
+      }
+      @media (max-width: 430px) {
+        .controls { gap: 7px 6px; }
+        .controls .level-btn, .controls .restart-btn { padding: 8px 11px; font-size: .94rem; }
+        .controls .icon-btn { padding: 8px 10px; }
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>Memória da <span class="accent">Dannia</span></h1>
-      <p class="subtitle">Vire as cartas e ache os pares das expressões da mascote!</p>
+      <p class="subtitle" data-t="regras">Vire as cartas e ache os pares das expressões da mascote!</p>
 
-      <div class="controls" role="group" aria-label="Nível do jogo">
-        <button type="button" class="level-btn" data-level="facil" aria-pressed="true">Fácil · 4 pares</button>
-        <button type="button" class="level-btn" data-level="medio" aria-pressed="false">Médio · 6 pares</button>
-        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">Difícil · 8 pares</button>
-        <button type="button" class="restart-btn" id="restartBtn" aria-label="Reiniciar o jogo">
+      <div class="controls" role="group" data-t-nome="nivelJogo" aria-label="Nível do jogo">
+        <button type="button" class="level-btn" data-level="facil" aria-pressed="true" data-t="facil4">Fácil · 4 pares</button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false" data-t="medio6">Médio · 6 pares</button>
+        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false" data-t="dificil8">Difícil · 8 pares</button>
+        <a class="icon-btn voltar" href="index.html" data-t-nome="voltar" aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11.4h2.7V20.3h5V14.6h3v5.7h5v-8.9h2.7z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        <button type="button" class="restart-btn" id="restartBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          Reiniciar
+          <span data-t="reiniciar">Reiniciar</span>
         </button>
-        <button type="button" class="icon-btn" id="soundBtn" aria-label="Desligar o som" aria-pressed="false">
+        <button type="button" class="icon-btn" id="soundBtn" data-t-nome="desligarSom" aria-label="Desligar o som">
           <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
           <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         </button>
@@ -411,73 +422,187 @@
 
       <div class="hud" aria-live="off">
         <div class="hud-item">
-          <span class="hud-label">Pares</span>
+          <span class="hud-label" data-t="pares">Pares</span>
           <span class="hud-value" id="hudPairs">0/4</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">Tentativas</span>
+          <span class="hud-label" data-t="tentativas">Tentativas</span>
           <span class="hud-value" id="hudTries">0</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">Tempo</span>
+          <span class="hud-label" data-t="tempo">Tempo</span>
           <span class="hud-value" id="hudTime">0:00</span>
         </div>
       </div>
       <p class="record-line" id="recordLine"></p>
 
-      <div class="board" id="board" role="group" aria-label="Cartas do jogo da memória"></div>
+      <div class="board" id="board" role="group" data-t-nome="cartas" aria-label="Cartas do jogo da memória"></div>
 
-      <p class="hint">Toque em duas cartas para virar. Par certo fica aberto e brilhando!</p>
+      <p class="hint" data-t="dica">Toque em duas cartas para virar. Par certo fica aberto e brilhando!</p>
     </main>
 
     <div class="victory" id="victory" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
       <div class="victory-box">
-        <img class="mascot" src="assets/img/mascote/feliz.webp" alt="Mascote chibi da Dannia feliz, segurando um café" />
-        <h2 id="victoryTitle">Você venceu!</h2>
-        <p class="new-record" id="newRecord">Novo recorde de menos tentativas!</p>
+        <img class="mascot" src="assets/img/mascote/feliz.webp" data-t-alt="altFeliz" alt="Mascote chibi da Dannia feliz, segurando um café" />
+        <h2 id="victoryTitle" data-t="venceu">Você venceu!</h2>
+        <p class="new-record" id="newRecord" data-t="novoRecorde">Novo recorde de menos tentativas!</p>
         <div class="victory-stats">
           <div class="hud-item">
-            <span class="hud-label">Tentativas</span>
+            <span class="hud-label" data-t="tentativas">Tentativas</span>
             <span class="hud-value" id="vTries">0</span>
           </div>
           <div class="hud-item">
-            <span class="hud-label">Tempo</span>
+            <span class="hud-label" data-t="tempo">Tempo</span>
             <span class="hud-value" id="vTime">0:00</span>
           </div>
           <div class="hud-item">
-            <span class="hud-label">Recorde</span>
+            <span class="hud-label" data-t="recorde">Recorde</span>
             <span class="hud-value" id="vRecord">–</span>
           </div>
         </div>
-        <button type="button" class="play-again" id="playAgainBtn">Jogar de novo</button>
-        <div class="victory-levels" role="group" aria-label="Trocar de nível">
-          <button type="button" class="level-btn" data-level="facil">Fácil</button>
-          <button type="button" class="level-btn" data-level="medio">Médio</button>
-          <button type="button" class="level-btn" data-level="dificil">Difícil</button>
+        <button type="button" class="play-again" id="playAgainBtn" data-t="deNovo">Jogar de novo</button>
+        <div class="victory-levels" role="group" data-t-nome="trocarNivel" aria-label="Trocar de nível">
+          <button type="button" class="level-btn" data-level="facil" data-t="facil">Fácil</button>
+          <button type="button" class="level-btn" data-level="medio" data-t="medio">Médio</button>
+          <button type="button" class="level-btn" data-level="dificil" data-t="dificil">Difícil</button>
         </div>
       </div>
     </div>
 
     <canvas id="confetti" aria-hidden="true"></canvas>
 
+    <script src="assets/js/jogos.js"></script>
+    <script>
+    /* Textos do jogo nos três idiomas */
+    Dannia.usar({
+      pt: {
+        regras: "Vire as cartas e ache os pares das expressões da mascote!",
+        nivelJogo: "Nível do jogo",
+        trocarNivel: "Trocar de nível",
+        facil4: "Fácil · 4 pares",
+        medio6: "Médio · 6 pares",
+        dificil8: "Difícil · 8 pares",
+        facil: "Fácil",
+        medio: "Médio",
+        dificil: "Difícil",
+        reiniciar: "Reiniciar",
+        desligarSom: "Desligar o som",
+        ligarSom: "Ligar o som",
+        pares: "Pares",
+        tentativas: "Tentativas",
+        tempo: "Tempo",
+        recorde: "Recorde",
+        recordeNivel: "Recorde no {nivel}: <strong>{n} tentativas</strong>",
+        cartas: "Cartas do jogo da memória",
+        dica: "Toque em duas cartas para virar. Par certo fica aberto e brilhando!",
+        altFeliz: "Mascote chibi da Dannia feliz, segurando um café",
+        venceu: "Você venceu!",
+        novoRecorde: "Novo recorde de menos tentativas!",
+        deNovo: "Jogar de novo",
+        eFeliz: "Feliz",
+        eAssustada: "Assustada",
+        eTonta: "Tonta",
+        ePular: "Pulando",
+        eNormal: "Normal",
+        eCorrer: "Correndo",
+        eCaindo: "Caindo",
+        eParada: "Parada",
+        cartaVirada: "Carta virada",
+        cartaAberta: "Carta aberta",
+        parEncontrado: "Par encontrado"
+      },
+      it: {
+        regras: "Gira le carte e trova le coppie con le espressioni della mascotte!",
+        nivelJogo: "Livello del gioco",
+        trocarNivel: "Cambia livello",
+        facil4: "Facile · 4 coppie",
+        medio6: "Medio · 6 coppie",
+        dificil8: "Difficile · 8 coppie",
+        facil: "Facile",
+        medio: "Medio",
+        dificil: "Difficile",
+        reiniciar: "Ricomincia",
+        desligarSom: "Disattiva l'audio",
+        ligarSom: "Attiva l'audio",
+        pares: "Coppie",
+        tentativas: "Tentativi",
+        tempo: "Tempo",
+        recorde: "Record",
+        recordeNivel: "Record nel livello {nivel}: <strong>{n} tentativi</strong>",
+        cartas: "Carte del gioco di memoria",
+        dica: "Tocca due carte per girarle. La coppia giusta resta aperta e brilla!",
+        altFeliz: "Mascotte chibi di Dannia felice, con un caffè in mano",
+        venceu: "Hai vinto!",
+        novoRecorde: "Nuovo record di tentativi!",
+        deNovo: "Gioca ancora",
+        eFeliz: "Felice",
+        eAssustada: "Spaventata",
+        eTonta: "Stordita",
+        ePular: "Salta",
+        eNormal: "Normale",
+        eCorrer: "Corre",
+        eCaindo: "Cade",
+        eParada: "Ferma",
+        cartaVirada: "Carta coperta",
+        cartaAberta: "Carta scoperta",
+        parEncontrado: "Coppia trovata"
+      },
+      en: {
+        regras: "Flip the cards and match the mascot's expressions!",
+        nivelJogo: "Game level",
+        trocarNivel: "Change level",
+        facil4: "Easy · 4 pairs",
+        medio6: "Medium · 6 pairs",
+        dificil8: "Hard · 8 pairs",
+        facil: "Easy",
+        medio: "Medium",
+        dificil: "Hard",
+        reiniciar: "Restart",
+        desligarSom: "Turn sound off",
+        ligarSom: "Turn sound on",
+        pares: "Pairs",
+        tentativas: "Tries",
+        tempo: "Time",
+        recorde: "Best",
+        recordeNivel: "Best on {nivel}: <strong>{n} tries</strong>",
+        cartas: "Memory game cards",
+        dica: "Tap two cards to flip them. A matching pair stays open and glows!",
+        altFeliz: "Dannia's happy chibi mascot holding a coffee",
+        venceu: "You won!",
+        novoRecorde: "New record for fewest tries!",
+        deNovo: "Play again",
+        eFeliz: "Happy",
+        eAssustada: "Scared",
+        eTonta: "Dizzy",
+        ePular: "Jumping",
+        eNormal: "Normal",
+        eCorrer: "Running",
+        eCaindo: "Falling",
+        eParada: "Standing",
+        cartaVirada: "Face-down card",
+        cartaAberta: "Open card",
+        parEncontrado: "Pair found"
+      }
+    });
+    </script>
     <script>
       (function () {
         "use strict";
 
         var EXPRESSIONS = {
-          feliz:     { name: "Feliz",     src: "assets/img/mascote/feliz.webp" },
-          assustada: { name: "Assustada", src: "assets/img/mascote/assustada.webp" },
-          tonta:     { name: "Tonta",     src: "assets/img/mascote/tonta.webp" },
-          pular:     { name: "Pulando",   src: "assets/img/mascote/pular.webp" },
-          normal:    { name: "Normal",    src: "assets/img/mascote/normal.webp" },
-          correr:    { name: "Correndo",  src: "assets/img/mascote/correr.webp" },
-          caindo:    { name: "Caindo",    src: "assets/img/mascote/caindo.webp" },
-          parada:    { name: "Parada",    src: "assets/img/mascote/parada.webp" }
+          feliz:     { name: Dannia.t("eFeliz"),     src: "assets/img/mascote/feliz.webp" },
+          assustada: { name: Dannia.t("eAssustada"), src: "assets/img/mascote/assustada.webp" },
+          tonta:     { name: Dannia.t("eTonta"),     src: "assets/img/mascote/tonta.webp" },
+          pular:     { name: Dannia.t("ePular"),   src: "assets/img/mascote/pular.webp" },
+          normal:    { name: Dannia.t("eNormal"),    src: "assets/img/mascote/normal.webp" },
+          correr:    { name: Dannia.t("eCorrer"),  src: "assets/img/mascote/correr.webp" },
+          caindo:    { name: Dannia.t("eCaindo"),    src: "assets/img/mascote/caindo.webp" },
+          parada:    { name: Dannia.t("eParada"),    src: "assets/img/mascote/parada.webp" }
         };
         var LEVELS = {
-          facil:   { label: "Fácil",   pairs: ["feliz", "assustada", "tonta", "pular"] },
-          medio:   { label: "Médio",   pairs: ["feliz", "assustada", "tonta", "pular", "normal", "correr"] },
-          dificil: { label: "Difícil", pairs: ["feliz", "assustada", "tonta", "pular", "normal", "correr", "caindo", "parada"] }
+          facil:   { label: Dannia.t("facil"),   pairs: ["feliz", "assustada", "tonta", "pular"] },
+          medio:   { label: Dannia.t("medio"),   pairs: ["feliz", "assustada", "tonta", "pular", "normal", "correr"] },
+          dificil: { label: Dannia.t("dificil"), pairs: ["feliz", "assustada", "tonta", "pular", "normal", "correr", "caindo", "parada"] }
         };
         var CUP_SVG =
           '<svg class="cup" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
@@ -514,7 +639,10 @@
           finished: false,
           generation: 0      // invalidates pending timeouts after restart
         };
-        var records = { facil: null, medio: null, dificil: null }; // session only
+        // Menor número de tentativas em cada nível, guardado no navegador.
+        var RECORDE = "memoria-da-dannia-";
+        var records = {};
+        Object.keys(LEVELS).forEach(function (level) { records[level] = Dannia.lerRecorde(RECORDE + level) || null; });
         var muted = false;
 
         /* ---------------- Sound (synthesized) ---------------- */
@@ -589,8 +717,7 @@
             recordLine.textContent = "";
           } else {
             recordLine.innerHTML =
-              "Recorde no " + LEVELS[state.level].label.toLowerCase() +
-              ": <strong>" + rec + " tentativas</strong>";
+              Dannia.t("recordeNivel", { nivel: LEVELS[state.level].label.toLowerCase(), n: rec });
           }
         }
         function startTimer() {
@@ -638,7 +765,7 @@
             card.type = "button";
             card.className = "card";
             card.dataset.expr = key;
-            card.setAttribute("aria-label", "Carta virada");
+            card.setAttribute("aria-label", Dannia.t("cartaVirada"));
             card.innerHTML =
               '<span class="card-inner">' +
                 '<span class="card-face card-back">' + CUP_SVG +
@@ -670,7 +797,7 @@
           ensureAudio();
           startTimer();
           card.classList.add("open");
-          card.setAttribute("aria-label", "Carta aberta: " + EXPRESSIONS[card.dataset.expr].name);
+          card.setAttribute("aria-label", Dannia.t("cartaAberta") + ": " + EXPRESSIONS[card.dataset.expr].name);
           state.open.push(card);
           soundFlip();
 
@@ -688,7 +815,7 @@
             [first, second].forEach(function (c) {
               c.classList.remove("open");
               c.classList.add("matched");
-              c.setAttribute("aria-label", "Par encontrado: " + EXPRESSIONS[c.dataset.expr].name);
+              c.setAttribute("aria-label", Dannia.t("parEncontrado") + ": " + EXPRESSIONS[c.dataset.expr].name);
             });
             updateHud();
             soundMatch();
@@ -712,7 +839,7 @@
               if (gen !== state.generation) return;
               [first, second].forEach(function (c) {
                 c.classList.remove("open", "shake");
-                c.setAttribute("aria-label", "Carta virada");
+                c.setAttribute("aria-label", Dannia.t("cartaVirada"));
               });
               state.open = [];
               state.lock = false;
@@ -723,10 +850,10 @@
         function showVictory() {
           var rec = records[state.level];
           var isRecord = rec === null || state.tries < rec;
-          if (isRecord) records[state.level] = state.tries;
+          if (isRecord) { records[state.level] = state.tries; Dannia.guardarRecorde(RECORDE + state.level, state.tries); }
           document.getElementById("vTries").textContent = String(state.tries);
           document.getElementById("vTime").textContent = formatTime(state.elapsedMs);
-          document.getElementById("vRecord").textContent = records[state.level] + " tent.";
+          document.getElementById("vRecord").textContent = records[state.level];
           document.getElementById("newRecord").classList.toggle("show", isRecord && rec !== null);
           updateRecordLine();
           victory.classList.add("show");
@@ -817,8 +944,7 @@
           muted = !muted;
           document.getElementById("soundOnIcon").style.display = muted ? "none" : "";
           document.getElementById("soundOffIcon").style.display = muted ? "" : "none";
-          soundBtn.setAttribute("aria-pressed", muted ? "true" : "false");
-          soundBtn.setAttribute("aria-label", muted ? "Ligar o som" : "Desligar o som");
+          soundBtn.setAttribute("aria-label", muted ? Dannia.t("ligarSom") : Dannia.t("desligarSom"));
           if (!muted) { ensureAudio(); soundFlip(); }
         });
 

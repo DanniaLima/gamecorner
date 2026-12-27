@@ -6,10 +6,9 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Dannia Adventure</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
+  @font-face { font-family: "Luckiest Guy"; font-weight: 400; font-display: swap; src: url(assets/fontes/luckiest-guy.woff2) format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 400 700; font-display: swap; src: url(assets/fontes/space-grotesk.woff2) format("woff2"); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
@@ -204,21 +203,67 @@
   @media (prefers-reduced-motion: reduce) {
     .panel, .panel .mascot { animation: none; }
   }
+  a.icon-btn { color: #111; }
+  /* o botão de começar aparece inteiro também nas áreas de jogo médias e pequenas */
+  @container (min-width: 620.1px) and (max-width: 960px) {
+    .panel { padding: 1.4cqw 4cqw 2cqw; }
+    .panel .mascot { height: 12.5cqw; }
+    .title { font-size: 6.2cqw; margin-top: .4cqw; }
+    .how { margin-top: .8cqw; }
+    .play-btn { margin-top: 1cqw; min-height: 48px; }
+    .record { margin-top: .6cqw; }
+  }
+  @container (max-width: 400px) {
+    .overlay { padding: 3px; }
+    .panel { padding: 4px 10px 7px; row-gap: 1px; border-width: 3px; }
+    .panel .mascot { height: 54px; min-height: 54px; }
+    .title { font-size: 24px; }
+    .panel h2 { font-size: 21px; }
+    .panel p { font-size: 11.5px; margin: 0; }
+    .how { gap: 4px; }
+    .how span { padding: 1px 7px; }
+    .panel .big-score { font-size: 21px; margin: 0; }
+    .play-btn { font-size: 19px; min-height: 40px; padding: 5px 26px 2px; }
+  }
+  @container (max-width: 330px) {
+    .panel .intro { display: none; }
+    .panel .mascot { height: 44px; min-height: 44px; }
+    .title { font-size: 21px; }
+    .how span { font-size: 10.5px; padding: 0 6px; }
+  }
+  @media (pointer: coarse) and (max-height: 520px) {
+    .hud { flex-wrap: nowrap; gap: 5px; }
+    .pill { padding: 2px 8px 2px 7px; gap: 5px; }
+    .pill .lbl { letter-spacing: .04em; }
+    .icon-btn { width: 40px; height: 38px; }
+  }
+  @media (max-width: 430px) {
+    .hud { gap: 6px 5px; }
+    .pill { padding: 4px 9px 4px 7px; gap: 5px; }
+    .pill .lbl { font-size: 9px; letter-spacing: .03em; }
+    .pill .val { font-size: 17px; }
+    .icon-btn { width: 40px; height: 40px; }
+  }
+  @media (max-width: 345px) {
+    .hud { gap: 6px 4px; }
+    .pill { padding: 4px 6px 4px 5px; gap: 4px; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hud" aria-label="Placar do jogo">
-      <span class="pill score"><span class="lbl">PONTOS</span><span class="val" id="hudScore">0</span></span>
+    <div class="hud" role="group" data-t-nome="placar" aria-label="Placar do jogo">
+      <span class="pill score"><span class="lbl" data-t="pontos">PONTOS</span><span class="val" id="hudScore">0</span></span>
       <span class="pill"><span class="coin-dot" aria-hidden="true"></span><span class="val" id="hudCoins">0</span></span>
-      <span class="pill"><span class="lbl">VIDAS</span><span class="hearts" id="hudLives">♥♥♥</span></span>
-      <span class="pill level"><span class="lbl">FASE</span><span class="val" id="hudLevel">1</span></span>
-      <span class="pill"><span class="lbl">TEMPO</span><span class="val" id="hudTime">0:00</span></span>
+      <span class="pill"><span class="lbl" data-t="vidas">VIDAS</span><span class="hearts" id="hudLives">♥♥♥</span></span>
+      <span class="pill level"><span class="lbl" data-t="fase">FASE</span><span class="val" id="hudLevel">1</span></span>
+      <span class="pill"><span class="lbl" data-t="tempo">TEMPO</span><span class="val" id="hudTime">0:00</span></span>
       <span class="spacer"></span>
-      <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pausar">
+      <a class="icon-btn voltar" href="index.html" data-t-nome="voltar" aria-label="Voltar aos jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11.4h2.7V20.3h5V14.6h3v5.7h5v-8.9h2.7z" fill="#111" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+      <button class="icon-btn" id="pauseBtn" type="button" data-t-nome="pausar" aria-label="Pausar">
         <svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
       </button>
-      <button class="icon-btn" id="muteBtn" type="button" aria-label="Ligar ou desligar o som">
+      <button class="icon-btn" id="muteBtn" type="button" data-t-nome="som" aria-label="Ligar ou desligar o som">
         <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#111" stroke="none"/>
           <g id="soundWaves"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g>
@@ -228,26 +273,158 @@
     </div>
 
     <div class="stage" id="stage">
-      <canvas id="game" width="960" height="540" aria-label="Dannia Adventure: jogo de plataforma"></canvas>
+      <canvas id="game" width="960" height="540" data-t-nome="tela" aria-label="Dannia Adventure: jogo de plataforma"></canvas>
       <div class="banner" id="banner"></div>
       <div class="overlay" id="overlay"></div>
     </div>
 
-    <div class="controls" aria-label="Controles de toque">
+    <div class="controls" role="group" data-t-nome="controles" aria-label="Controles de toque">
       <div class="pad">
-        <button class="tbtn" id="btnLeft" type="button" aria-label="Correr para a esquerda">
+        <button class="tbtn" id="btnLeft" type="button" data-t-nome="esquerda" aria-label="Correr para a esquerda">
           <svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M15.5 3.5 6 12l9.5 8.5v-17z"/></svg>
         </button>
-        <button class="tbtn" id="btnRight" type="button" aria-label="Correr para a direita">
+        <button class="tbtn" id="btnRight" type="button" data-t-nome="direita" aria-label="Correr para a direita">
           <svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M8.5 3.5 18 12l-9.5 8.5v-17z"/></svg>
         </button>
       </div>
-      <button class="tbtn jump" id="btnJump" type="button" aria-label="Pular">PULAR</button>
+      <button class="tbtn jump" id="btnJump" type="button" data-t="pular">PULAR</button>
     </div>
 
-    <p class="hint"><kbd>←</kbd> <kbd>→</kbd> correr &nbsp;·&nbsp; <kbd>Espaço</kbd> pular (aperte 2x = pulo duplo) &nbsp;·&nbsp; pise nos bichinhos!</p>
+    <p class="hint" data-t="dica"><kbd>←</kbd> <kbd>→</kbd> correr &nbsp;·&nbsp; <kbd>Espaço</kbd> pular (aperte 2x = pulo duplo) &nbsp;·&nbsp; pise nos bichinhos!</p>
   </div>
 
+<script src="assets/js/jogos.js"></script>
+<script>
+/* Textos do jogo nos três idiomas */
+Dannia.usar({
+  pt: {
+    placar: "Placar do jogo",
+    pontos: "PONTOS",
+    vidas: "VIDAS",
+    fase: "FASE",
+    tempo: "TEMPO",
+    pausar: "Pausar",
+    som: "Ligar ou desligar o som",
+    tela: "Dannia Adventure: jogo de plataforma",
+    controles: "Controles de toque",
+    esquerda: "Correr para a esquerda",
+    direita: "Correr para a direita",
+    pular: "PULAR",
+    dica: "<kbd>←</kbd> <kbd>→</kbd> correr &nbsp;·&nbsp; <kbd>Espaço</kbd> pular (aperte 2x = pulo duplo) &nbsp;·&nbsp; pise nos bichinhos!",
+    fase1: "O COMEÇO DA AVENTURA",
+    fase2: "CAFÉ NAS ALTURAS",
+    fase3: "PÔR DO SOL FINAL",
+    altTonta: "Mascote da Dannia tonta, de olhos em espiral e estrelinhas na cabeça",
+    altFeliz: "Mascote chibi da Dannia feliz, segurando um café, de moletom bordô e jeans",
+    intro: "Corra, pule e chegue até a bandeira nas <b>3 fases</b>!",
+    como1: "<b>← →</b> correr",
+    como2: "<b>2x PULAR</b> = pulo duplo",
+    como3: "Pise nos <b>bichinhos</b>",
+    como4: "Blocos <b>?</b> e ☕ = pontos",
+    jogar: "JOGAR",
+    recorde: "Recorde: {n} pontos",
+    total: "{n} PONTOS",
+    completa: "FASE {n} <span class=\"hl\">COMPLETA!</span>",
+    bonus: "Bônus de tempo: <b>+{bonus}</b> · Moedas: <b>{moedas}</b> · Tempo: <b>{tempo}</b>",
+    proxima: "PRÓXIMA FASE",
+    fim: "FIM DE <span class=\"hl\">JOGO</span>",
+    fimTexto: "Você chegou até a fase <b>{fase}</b> e juntou <b>{moedas}</b> moedas.",
+    tentar: "TENTAR DE NOVO",
+    venceu: "VOCÊ <span class=\"hl\">VENCEU!</span>",
+    venceuTexto: "As 3 fases completas em <b>{tempo}</b>, com <b>{moedas}</b> moedas e café de sobra.",
+    deNovo: "JOGAR DE NOVO",
+    pausado: "PAUSADO",
+    pausaTexto: "Respire, tome um café.",
+    continuar: "CONTINUAR",
+    vidaExtra: "VIDA EXTRA!",
+    ops: "OPS!"
+  },
+  it: {
+    placar: "Punteggio",
+    pontos: "PUNTI",
+    vidas: "VITE",
+    fase: "LIVELLO",
+    tempo: "TEMPO",
+    pausar: "Metti in pausa",
+    som: "Attiva o disattiva l'audio",
+    tela: "Dannia Adventure: gioco a piattaforme",
+    controles: "Comandi touch",
+    esquerda: "Corri a sinistra",
+    direita: "Corri a destra",
+    pular: "SALTA",
+    dica: "<kbd>←</kbd> <kbd>→</kbd> corri &nbsp;·&nbsp; <kbd>Spazio</kbd> salta (premi 2x = doppio salto) &nbsp;·&nbsp; schiaccia i mostriciattoli!",
+    fase1: "INIZIA L'AVVENTURA",
+    fase2: "CAFFÈ AD ALTA QUOTA",
+    fase3: "L'ULTIMO TRAMONTO",
+    altTonta: "Mascotte di Dannia stordita, con gli occhi a spirale e le stelline intorno alla testa",
+    altFeliz: "Mascotte chibi di Dannia felice, con un caffè in mano, felpa bordeaux e jeans",
+    intro: "Corri, salta e arriva alla bandiera nei <b>3 livelli</b>!",
+    como1: "<b>← →</b> corri",
+    como2: "<b>2x SALTA</b> = doppio salto",
+    como3: "Schiaccia i <b>mostriciattoli</b>",
+    como4: "Blocchi <b>?</b> e ☕ = punti",
+    jogar: "GIOCA",
+    recorde: "Record: {n} punti",
+    total: "{n} PUNTI",
+    completa: "LIVELLO {n} <span class=\"hl\">COMPLETATO!</span>",
+    bonus: "Bonus tempo: <b>+{bonus}</b> · Monete: <b>{moedas}</b> · Tempo: <b>{tempo}</b>",
+    proxima: "PROSSIMO LIVELLO",
+    fim: "FINE <span class=\"hl\">PARTITA</span>",
+    fimTexto: "Hai raggiunto il livello <b>{fase}</b> e hai raccolto <b>{moedas}</b> monete.",
+    tentar: "RIPROVA",
+    venceu: "HAI <span class=\"hl\">VINTO!</span>",
+    venceuTexto: "I 3 livelli completati in <b>{tempo}</b>, con <b>{moedas}</b> monete e caffè a volontà.",
+    deNovo: "GIOCA ANCORA",
+    pausado: "IN PAUSA",
+    pausaTexto: "Respira, prenditi un caffè.",
+    continuar: "CONTINUA",
+    vidaExtra: "VITA EXTRA!",
+    ops: "OPS!"
+  },
+  en: {
+    placar: "Scoreboard",
+    pontos: "SCORE",
+    vidas: "LIVES",
+    fase: "LEVEL",
+    tempo: "TIME",
+    pausar: "Pause",
+    som: "Turn sound on or off",
+    tela: "Dannia Adventure: platform game",
+    controles: "Touch controls",
+    esquerda: "Run left",
+    direita: "Run right",
+    pular: "JUMP",
+    dica: "<kbd>←</kbd> <kbd>→</kbd> run &nbsp;·&nbsp; <kbd>Space</kbd> jump (press twice = double jump) &nbsp;·&nbsp; stomp on the critters!",
+    fase1: "THE ADVENTURE BEGINS",
+    fase2: "COFFEE UP HIGH",
+    fase3: "THE FINAL SUNSET",
+    altTonta: "Dannia's mascot dizzy, with spiral eyes and little stars around her head",
+    altFeliz: "Dannia's happy chibi mascot holding a coffee, in a burgundy hoodie and jeans",
+    intro: "Run, jump and reach the flag in all <b>3 levels</b>!",
+    como1: "<b>← →</b> run",
+    como2: "<b>2x JUMP</b> = double jump",
+    como3: "Stomp on the <b>critters</b>",
+    como4: "<b>?</b> blocks and ☕ = points",
+    jogar: "PLAY",
+    recorde: "Best: {n} points",
+    total: "{n} POINTS",
+    completa: "LEVEL {n} <span class=\"hl\">COMPLETE!</span>",
+    bonus: "Time bonus: <b>+{bonus}</b> · Coins: <b>{moedas}</b> · Time: <b>{tempo}</b>",
+    proxima: "NEXT LEVEL",
+    fim: "GAME <span class=\"hl\">OVER</span>",
+    fimTexto: "You reached level <b>{fase}</b> and collected <b>{moedas}</b> coins.",
+    tentar: "TRY AGAIN",
+    venceu: "YOU <span class=\"hl\">WON!</span>",
+    venceuTexto: "All 3 levels done in <b>{tempo}</b>, with <b>{moedas}</b> coins and coffee to spare.",
+    deNovo: "PLAY AGAIN",
+    pausado: "PAUSED",
+    pausaTexto: "Breathe, have a coffee.",
+    continuar: "RESUME",
+    vidaExtra: "EXTRA LIFE!",
+    ops: "OOPS!"
+  }
+});
+</script>
 <script>
 "use strict";
 /* ============================================================
@@ -281,7 +458,7 @@ Object.keys(SPRITE_SRC).forEach(function (k) {
 var state = "menu";           // menu | playing | paused | dying | levelComplete | gameOver | victory
 var dyingT = 0, dyingBaseY = 0;
 var score = 0, coinCount = 0, lives = 3, levelIdx = 0;
-var totalTime = 0, levelTime = 0, bestScore = 0;
+var totalTime = 0, levelTime = 0, bestScore = Dannia.lerRecorde("dannia-adventure");
 var camX = 0, shake = 0, flashRed = 0;
 var level = null, particles = [], floaters = [], coinPops = [];
 var lastSafe = { x: 80, y: GROUND_Y - 76 };
@@ -298,9 +475,9 @@ var input = { left: false, right: false, jumpHeld: false, jumpFresh: false };
    FASES
    ============================================================ */
 var THEMES = [
-  { skyTop: "#53B5F9", skyBot: "#bdeaff", hillFar: "#8fe388", hillNear: "#57c84e", sun: "#FFDD46", name: "FASE 1", sub: "O COMEÇO DA AVENTURA" },
-  { skyTop: "#3ec6c6", skyBot: "#d2f7e3", hillFar: "#7fe0a8", hillNear: "#3dbb74", sun: "#fff3a6", name: "FASE 2", sub: "CAFÉ NAS ALTURAS" },
-  { skyTop: "#7a5fd0", skyBot: "#ffb37a", hillFar: "#c97b9a", hillNear: "#7e4a7d", sun: "#ff9d5c", name: "FASE 3", sub: "PÔR DO SOL FINAL" }
+  { skyTop: "#53B5F9", skyBot: "#bdeaff", hillFar: "#8fe388", hillNear: "#57c84e", sun: "#FFDD46", sub: Dannia.t("fase1") },
+  { skyTop: "#3ec6c6", skyBot: "#d2f7e3", hillFar: "#7fe0a8", hillNear: "#3dbb74", sun: "#fff3a6", sub: Dannia.t("fase2") },
+  { skyTop: "#7a5fd0", skyBot: "#ffb37a", hillFar: "#c97b9a", hillNear: "#7e4a7d", sun: "#ff9d5c", sub: Dannia.t("fase3") }
 ];
 
 function buildLevel(idx) {
@@ -408,7 +585,7 @@ function startLevel(idx, keepScore) {
   camX = 0;
   if (!keepScore) { score = 0; coinCount = 0; lives = 3; totalTime = 0; }
   updateHUD();
-  showBanner(level.theme.name, level.theme.sub);
+  showBanner(Dannia.t("fase") + " " + (idx + 1), level.theme.sub);
 }
 
 /* ============================================================
@@ -509,8 +686,8 @@ function showOverlay(html) { overlay.innerHTML = html; overlay.classList.remove(
 function hideOverlay() { overlay.classList.add("hidden"); overlay.innerHTML = ""; }
 function mascotImg(kind) {
   var alt = kind === "tonta"
-    ? "Mascote da Dannia tonta, de olhos em espiral e estrelinhas na cabeça"
-    : "Mascote chibi da Dannia feliz, segurando um café, de moletom bordô e jeans";
+    ? Dannia.t("altTonta")
+    : Dannia.t("altFeliz");
   return '<img class="mascot" src="' + SPRITE_SRC[kind || "feliz"] + '" alt="' + alt + '" />';
 }
 
@@ -519,11 +696,11 @@ function showMenu() {
   showOverlay(
     '<div class="panel">' + mascotImg() +
     '<div class="title">DANNIA<br /><span class="alt">ADVENTURE</span></div>' +
-    '<p class="intro">Corra, pule e chegue até a bandeira nas <b>3 fases</b>!</p>' +
-    '<div class="how"><span><b>← →</b> correr</span><span><b>2x PULAR</b> = pulo duplo</span>' +
-    "<span>Pise nos <b>bichinhos</b></span><span>Blocos <b>?</b> e ☕ = pontos</span></div>" +
-    '<button class="play-btn" id="primaryBtn" type="button">JOGAR</button>' +
-    (bestScore > 0 ? '<div class="record">★ Recorde: ' + bestScore + " pontos</div>" : "") +
+    '<p class="intro">' + Dannia.t("intro") + '</p>' +
+    '<div class="how"><span>' + Dannia.t("como1") + "</span><span>" + Dannia.t("como2") + "</span>" +
+    "<span>" + Dannia.t("como3") + "</span><span>" + Dannia.t("como4") + "</span></div>" +
+    '<button class="play-btn" id="primaryBtn" type="button">' + Dannia.t("jogar") + "</button>" +
+    (bestScore > 0 ? '<div class="record">★ ' + Dannia.t("recorde", { n: bestScore }) + "</div>" : "") +
     "</div>"
   );
   document.getElementById("primaryBtn").addEventListener("click", function () {
@@ -536,10 +713,10 @@ function showLevelComplete(bonus) {
   state = "levelComplete";
   showOverlay(
     '<div class="panel">' + mascotImg() +
-    '<h2>FASE ' + (levelIdx + 1) + ' <span class="hl">COMPLETA!</span></h2>' +
-    "<p>Bônus de tempo: <b>+" + bonus + "</b> · Moedas: <b>" + coinCount + "</b> · Tempo: <b>" + fmtTime(totalTime) + "</b></p>" +
-    '<div class="big-score">' + score + " PONTOS</div>" +
-    '<button class="play-btn" id="primaryBtn" type="button">PRÓXIMA FASE ▶</button></div>'
+    '<h2>' + Dannia.t("completa", { n: levelIdx + 1 }) + "</h2>" +
+    "<p>" + Dannia.t("bonus", { bonus: bonus, moedas: coinCount, tempo: fmtTime(totalTime) }) + "</p>" +
+    '<div class="big-score">' + Dannia.t("total", { n: score }) + "</div>" +
+    '<button class="play-btn" id="primaryBtn" type="button">' + Dannia.t("proxima") + " ▶</button></div>"
   );
   document.getElementById("primaryBtn").addEventListener("click", function () {
     ensureAudio(); sfx.click();
@@ -549,14 +726,14 @@ function showLevelComplete(bonus) {
 }
 function showGameOver() {
   state = "gameOver";
-  if (score > bestScore) bestScore = score;
+  if (score > bestScore) { bestScore = score; Dannia.guardarRecorde("dannia-adventure", bestScore); }
   showOverlay(
     '<div class="panel">' + mascotImg("tonta") +
-    '<h2>FIM DE <span class="hl">JOGO</span></h2>' +
-    "<p>Você chegou até a fase <b>" + (levelIdx + 1) + "</b> e juntou <b>" + coinCount + "</b> moedas.</p>" +
-    '<div class="big-score">' + score + " PONTOS</div>" +
-    (bestScore > 0 ? '<div class="record">★ Recorde: ' + bestScore + " pontos</div>" : "") +
-    '<button class="play-btn" id="primaryBtn" type="button">TENTAR DE NOVO</button></div>'
+    '<h2>' + Dannia.t("fim") + "</h2>" +
+    "<p>" + Dannia.t("fimTexto", { fase: levelIdx + 1, moedas: coinCount }) + "</p>" +
+    '<div class="big-score">' + Dannia.t("total", { n: score }) + "</div>" +
+    (bestScore > 0 ? '<div class="record">★ ' + Dannia.t("recorde", { n: bestScore }) + "</div>" : "") +
+    '<button class="play-btn" id="primaryBtn" type="button">' + Dannia.t("tentar") + "</button></div>"
   );
   document.getElementById("primaryBtn").addEventListener("click", function () {
     ensureAudio(); sfx.click();
@@ -566,14 +743,14 @@ function showGameOver() {
 }
 function showVictory() {
   state = "victory";
-  if (score > bestScore) bestScore = score;
+  if (score > bestScore) { bestScore = score; Dannia.guardarRecorde("dannia-adventure", bestScore); }
   showOverlay(
     '<div class="panel">' + mascotImg() +
-    '<h2>VOCÊ <span class="hl">VENCEU!</span> 🏆</h2>' +
-    "<p>As 3 fases completas em <b>" + fmtTime(totalTime) + "</b>, com <b>" + coinCount + "</b> moedas e café de sobra. ☕</p>" +
-    '<div class="big-score">' + score + " PONTOS</div>" +
-    (bestScore > 0 ? '<div class="record">★ Recorde: ' + bestScore + " pontos</div>" : "") +
-    '<button class="play-btn" id="primaryBtn" type="button">JOGAR DE NOVO</button></div>'
+    '<h2>' + Dannia.t("venceu") + " 🏆</h2>" +
+    "<p>" + Dannia.t("venceuTexto", { tempo: fmtTime(totalTime), moedas: coinCount }) + " ☕</p>" +
+    '<div class="big-score">' + Dannia.t("total", { n: score }) + "</div>" +
+    (bestScore > 0 ? '<div class="record">★ ' + Dannia.t("recorde", { n: bestScore }) + "</div>" : "") +
+    '<button class="play-btn" id="primaryBtn" type="button">' + Dannia.t("deNovo") + "</button></div>"
   );
   document.getElementById("primaryBtn").addEventListener("click", function () {
     ensureAudio(); sfx.click();
@@ -584,8 +761,8 @@ function showVictory() {
 function showPaused() {
   state = "paused";
   showOverlay(
-    '<div class="panel"><h2>PAUSADO</h2><p>Respira, toma um café. ☕</p>' +
-    '<button class="play-btn" id="primaryBtn" type="button">CONTINUAR</button></div>'
+    '<div class="panel"><h2>' + Dannia.t("pausado") + "</h2><p>" + Dannia.t("pausaTexto") + " ☕</p>" +
+    '<button class="play-btn" id="primaryBtn" type="button">' + Dannia.t("continuar") + "</button></div>"
   );
   document.getElementById("primaryBtn").addEventListener("click", resumeGame);
 }
@@ -634,7 +811,7 @@ function collectCoin(x, y) {
   burst(x, y, ["#FFC400", "#FFDD46", "#fff"], 8, 190);
   if (coinCount % 30 === 0) {
     lives++;
-    floater(player.x + player.w / 2, player.y - 34, "VIDA EXTRA!", "#75F94C");
+    floater(player.x + player.w / 2, player.y - 34, Dannia.t("vidaExtra"), "#75F94C");
     sfx.oneUp();
   }
   updateHUD();
@@ -695,7 +872,7 @@ function fellInGap() {
   player.x = lastSafe.x; player.y = lastSafe.y - 4;
   player.vx = 0; player.vy = 0; player.inv = 2; player.jumps = 2; player.happyT = 0;
   camX = Math.max(0, Math.min(level.width - W, player.x - W * 0.38));
-  floater(player.x + player.w / 2, player.y - 24, "OPS!", "#E93323");
+  floater(player.x + player.w / 2, player.y - 24, Dannia.t("ops"), "#E93323");
 }
 function reachFlag() {
   player.happyT = 2.5;
