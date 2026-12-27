@@ -1,39 +1,116 @@
-# Jogos da Dannia
+<div align="center">
 
-Seis joguinhos de navegador com a minha mascote. Funcionam no celular e no computador, sem instalar nada.
+<a href="https://dannialima.github.io/dannia-game-corner/?lang=en"><img src="assets/img/compartilhar/inicio.jpg" alt="Dannia Game Corner: Dannia's mascot holding a coffee, with previews of the six games" width="100%"></a>
 
-**Jogar agora:** https://dannialima.github.io/jogos-dannia/
+<p><b>English</b> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a></p>
 
-## Os jogos
+<h3>Six little browser games starring my mascot, a coffee and a lot of blue.</h3>
 
-| Jogo | O que fazer | Controles |
+<a href="https://dannialima.github.io/dannia-game-corner/?lang=en"><img src="https://img.shields.io/badge/Play%20now-3B66E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Play now"></a>
+<br><br>
+<img src="https://img.shields.io/badge/HTML-22398A?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
+<img src="https://img.shields.io/badge/CSS-22398A?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
+<img src="https://img.shields.io/badge/JavaScript-22398A?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript">
+<img src="https://img.shields.io/badge/GitHub%20Pages-22398A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages">
+
+</div>
+
+This is my games corner on the web. Each game is my take on a classic, with my mascot as the main character. You open the link and play, on a phone or a computer: nothing to install, no sign-up, no ads.
+
+## 🎮 The games
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/dannia-catch.html?lang=en"><img src="assets/img/jogos/dannia-catch.webp" alt="Dannia Catch" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/dannia-catch.html?lang=en"><b>Dannia Catch</b></a><br><sub>Catch the coffees, dodge the bombs and fill the TURBO bar for double points.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/dannia-adventure.html?lang=en"><img src="assets/img/jogos/dannia-adventure.webp" alt="Dannia Adventure" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/dannia-adventure.html?lang=en"><b>Dannia Adventure</b></a><br><sub>A platform game in 3 levels: run, double jump, grab coins and reach the flag.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/flappy-dannia.html?lang=en"><img src="assets/img/jogos/flappy-dannia.webp" alt="Flappy Dannia" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/flappy-dannia.html?lang=en"><b>Flappy Dannia</b></a><br><sub>Tap to fly between the pipes. The golden coffee is worth extra points.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/memoria-da-dannia.html?lang=en"><img src="assets/img/jogos/memoria-da-dannia.webp" alt="Memória da Dannia" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/memoria-da-dannia.html?lang=en"><b>Memória da Dannia</b></a><br><sub>Match the mascot's expressions, in three difficulty levels.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/cobrinha-do-cafe.html?lang=en"><img src="assets/img/jogos/cobrinha-do-cafe.webp" alt="Cobrinha do Café" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/cobrinha-do-cafe.html?lang=en"><b>Cobrinha do Café</b></a><br><sub>A snake game: eat the coffees and don't hit the walls or your own tail.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/acerta-o-bichinho.html?lang=en"><img src="assets/img/jogos/acerta-o-bichinho.webp" alt="Acerta o Bichinho" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/acerta-o-bichinho.html?lang=en"><b>Acerta o Bichinho</b></a><br><sub>Whack the critters that pop out of the garden, but never the mascot.</sub></td>
+</tr>
+</table>
+
+## ✨ What you will find
+
+- **Three languages.** Italian, Portuguese and English. The site follows the browser language and remembers your choice.
+- **Saved high scores.** Each game keeps your best result on your own device.
+- **Touch, mouse and keyboard.** The same game works on a phone and on a computer.
+- **Privacy first.** No cookies, no ads, no visitor tracking. The fonts are stored in the project, so the pages don't load files from other sites.
+- **Reduced motion.** If your system asks for fewer animations, the pages tone down the decorative ones.
+
+## 🛠️ How it is made
+
+| What | How | Why |
 | --- | --- | --- |
-| [Dannia Catch](https://dannialima.github.io/jogos-dannia/dannia-catch.html) | Pegar os cafés e fugir das bombas em 45 segundos | Arrastar o dedo, mouse ou setas ← → |
-| [Dannia Adventure](https://dannialima.github.io/jogos-dannia/dannia-adventure.html) | Chegar à bandeira nas 3 fases | Setas e espaço, ou botões na tela |
-| [Flappy Dannia](https://dannialima.github.io/jogos-dannia/flappy-dannia.html) | Voar entre os canos | Tocar, clicar ou espaço |
-| [Memória da Dannia](https://dannialima.github.io/jogos-dannia/memoria-da-dannia.html) | Achar os pares, em 3 níveis | Tocar ou clicar nas cartas |
-| [Cobrinha do Café](https://dannialima.github.io/jogos-dannia/cobrinha-do-cafe.html) | Comer os cafés sem bater nas paredes nem no próprio rabo | Setas, WASD, deslizar o dedo ou botões na tela |
-| [Acerta o Bichinho](https://dannialima.github.io/jogos-dannia/acerta-o-bichinho.html) | Acertar os bichinhos e poupar a mascote | Tocar ou clicar |
+| **Pages** | Plain HTML, CSS and JavaScript | The site is small, so it doesn't need a framework or a build step |
+| **Drawing** | `canvas` in Adventure, Flappy and Cobrinha; HTML, CSS and SVG in the others | Constant movement on one side, cards and buttons on the other |
+| **Sound** | Web Audio API | The effects are generated by code, with no audio files to download |
+| **Records and language** | `localStorage` | They stay in the browser, with no server or account |
+| **Images** | WebP, in one shared folder | The six games reuse the same mascot images |
+| **Hosting** | GitHub Pages | The site is static: the files in this repository are the site |
 
-## Como é feito
+## 📁 Structure
 
-HTML, CSS e JavaScript puros, sem framework e sem build. Cada jogo é um arquivo HTML único, com as imagens embutidas. As fontes vêm do Google Fonts; sem internet, o jogo usa as fontes do aparelho.
+```text
+dannia-game-corner
+├── index.html                home page, with the six games
+├── privacidade.html          privacy and legal information
+├── dannia-catch.html         each game has its own page
+├── dannia-adventure.html
+├── flappy-dannia.html
+├── memoria-da-dannia.html
+├── cobrinha-do-cafe.html
+├── acerta-o-bichinho.html
+├── pt, en                    link previews in Portuguese and English
+└── assets
+    ├── js
+    │   ├── idiomas.js        home and privacy: texts and language selector
+    │   └── jogos.js          shared by the games: language, records and back button
+    ├── img
+    │   ├── mascote           the mascot, in 8 poses
+    │   ├── jogos             pictures of the games used on the home page
+    │   ├── compartilhar      preview images for shared links
+    │   └── favicon.png       browser tab icon
+    └── fontes                fonts and their licences
+```
 
-O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
+Each game keeps its rules, drawings and texts in its own file. What repeats in all of them is in `jogos.js`, so a fix there reaches all six games.
 
-## Rodar no computador
+## 💻 Run it on your computer
 
-Baixe o repositório e abra o `index.html` no navegador.
+There is nothing to install. Clone the repository and open `index.html` in the browser:
 
-## Adicionar um jogo novo
+```bash
+git clone https://github.com/DanniaLima/dannia-game-corner.git
+```
 
-1. Coloque o arquivo do jogo na raiz, com nome em minúsculas, sem acentos e com hífens. Exemplo: `meu-jogo.html`.
-2. No `index.html`, copie um bloco `<a class="jogo">...</a>` inteiro e cole antes do `</div>` que fecha a lista.
-3. No bloco novo, troque o `href`, o emoji, o título e a descrição.
-4. Atualize o número de jogos no texto da página e nas descrições do topo do `index.html`.
-5. Acrescente uma linha na tabela deste README.
-6. Faça o commit na `main`. O site se atualiza sozinho em alguns minutos.
+To see another language, use the selector on the home page or add `?lang=it`, `?lang=pt` or `?lang=en` to the address.
 
-## Contato
+## ➕ Add a new game
 
-Instagram: [@dannia_lima_](https://www.instagram.com/dannia_lima_/)
+1. Create the game page in the main folder, for example `new-game.html`.
+2. Load `assets/js/jogos.js` and pass the texts in the three languages to `Dannia.usar({ pt, it, en })`.
+3. Put a picture of the game (720 × 450, WebP) in `assets/img/jogos` and the preview image (1200 × 630, JPG) in `assets/img/compartilhar`.
+4. Copy one of the cards in `index.html`, change the link, the image and the name, and add its description to `assets/js/idiomas.js` in the three languages.
+
+## 📄 Credits and use
+
+The fonts are open source: Luckiest Guy (Apache 2.0) and Outfit, Baloo 2, Fredoka, Nunito and Space Grotesk (SIL Open Font License). Each licence is in `assets/fontes`.
+
+Feel free to read and study the code. **The mascot is not included:** she is part of my brand and may not be used, copied or modified without my permission.
+
+## 👋 Who I am
+
+I'm Dannia Lima, a junior web developer based in Italy, studying Artificial Intelligence Developer & Data Analyst at ITS Mario Volpato. If you liked the games or want to talk about a project, get in touch:
+
+<p align="center">
+<a href="https://dannialima.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-3B66E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/dannialima/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge" alt="LinkedIn"></a>
+<a href="https://dannia-tech-corner.vercel.app/"><img src="https://img.shields.io/badge/Tech%20Corner-0EA5E9?style=for-the-badge" alt="Tech Corner"></a>
+<a href="https://dannia-bio.vercel.app/"><img src="https://img.shields.io/badge/Bio-22398A?style=for-the-badge" alt="Bio"></a>
+<a href="https://www.instagram.com/dannia_lima_/"><img src="https://img.shields.io/badge/Instagram-22398A?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+</p>
+
+<p align="center"><i>Made with 💙 and coffee by Dannia Lima</i></p>
