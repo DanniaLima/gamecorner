@@ -11,7 +11,6 @@
       pular: 'Pular para os jogos',
       rotulo: 'PAUSA PARA O CAFÉ',
       sub: 'Seis joguinhos com a minha mascote. Escolha um e jogue!',
-      nota: '',
       mascote: 'Mascote da Dannia segurando um café',
       jogos: 'Jogos',
       jogar: 'JOGAR',
@@ -36,7 +35,6 @@
       pular: 'Vai ai giochi',
       rotulo: 'PAUSA CAFFÈ',
       sub: 'Sei giochini con la mia mascotte. Scegline uno e gioca!',
-      nota: 'Per ora i giochi sono in portoghese.',
       mascote: 'La mascotte di Dannia con un caffè in mano',
       jogos: 'Giochi',
       jogar: 'GIOCA',
@@ -61,7 +59,6 @@
       pular: 'Skip to the games',
       rotulo: 'COFFEE BREAK',
       sub: 'Six little games starring my mascot. Pick one and play!',
-      nota: 'For now, the games are in Portuguese.',
       mascote: 'Dannia\'s mascot holding a coffee',
       jogos: 'Games',
       jogar: 'PLAY',
@@ -88,10 +85,7 @@
     document.documentElement.lang = HTML_LANG[codigo];
     document.title = t[pagina + 'Titulo'];
     document.querySelector('meta[name="description"]').setAttribute('content', t[pagina + 'Descricao']);
-    document.querySelectorAll('[data-t]').forEach(function (el) {
-      el.textContent = t[el.dataset.t];
-      el.hidden = !t[el.dataset.t];
-    });
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
     document.querySelectorAll('[data-t-alt]').forEach(function (el) { el.alt = t[el.dataset.tAlt]; });
     document.querySelectorAll('[data-t-nome]').forEach(function (el) { el.setAttribute('aria-label', t[el.dataset.tNome]); });
     document.querySelectorAll('[data-texto]').forEach(function (el) { el.hidden = el.dataset.texto !== codigo; });
