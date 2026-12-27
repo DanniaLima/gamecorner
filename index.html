@@ -81,58 +81,71 @@ h1{font-size:min(13.2vw,4.6rem);margin:10px 0 8px}
 .jogo p{font-size:.9rem;line-height:1.35;margin:4px 0 10px}
 .jogar{min-height:44px;font-size:1.05rem}
 }
+.idiomas{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--sombra);border-radius:999px;background:var(--cartao)}
+.idiomas button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 9px;border:0;border-radius:999px;background:none;color:var(--suave);font:600 .82rem/1 'Outfit',sans-serif;cursor:pointer}
+.idiomas svg{width:18px;height:18px;border-radius:50%}
+.idiomas [aria-pressed=true]{background:var(--botao);color:#fff}
+@media (max-width:359px){.idiomas button{padding:0 8px}.idiomas button svg{display:none}.idiomas button{min-width:40px;justify-content:center}}
+[hidden]{display:none!important}
+.nota{margin-top:8px;color:var(--ciano);font-weight:600;font-size:.95rem}
 </style>
 </head>
-<body>
-<a class="pular" href="#jogos">Pular para os jogos</a>
+<body data-pagina="inicio">
+<a class="pular" href="#jogos" data-t="pular">Pular para os jogos</a>
 <canvas class="pontos" id="neural" aria-hidden="true"></canvas>
 <header class="topo">
 <div class="logo">Dannia<i>.</i><small>GAME CORNER</small></div>
+<div class="idiomas" id="idiomas" role="group" aria-label="Idioma" data-t-nome="idioma" hidden>
+<button type="button" data-lang="it" lang="it" aria-pressed="false" aria-label="Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="8" height="24" fill="#009246"/><rect x="16" width="8" height="24" fill="#ce2b37"/></svg>IT</button>
+<button type="button" data-lang="pt" lang="pt-BR" aria-pressed="true" aria-label="Português"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#009b3a"/><path d="M12 4l10 8-10 8L2 12z" fill="#fedf00"/><circle cx="12" cy="12" r="4.4" fill="#002776"/></svg>PT</button>
+<button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#012169"/><path d="M0 0l24 24M24 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l24 24M24 0L0 24" stroke="#c8102e" stroke-width="2"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="8"/><path d="M12 0v24M0 12h24" stroke="#c8102e" stroke-width="4.5"/></svg>EN</button>
+</div>
 </header>
 <main>
 <section class="capa">
-<div><p class="rotulo">PAUSA PARA O CAFÉ</p><h1>DANNIA <span>GAME CORNER</span></h1><p class="sub">Seis joguinhos com a minha mascote. Escolha um e jogue!</p></div>
-<div class="palco"><div class="disco"></div><div class="anel"><i></i></div><img src="assets/img/mascote/feliz.webp" width="419" height="720" alt="Mascote da Dannia segurando um café">
+<div><p class="rotulo" data-t="rotulo">PAUSA PARA O CAFÉ</p><h1>DANNIA <span>GAME CORNER</span></h1><p class="sub" data-t="sub">Seis joguinhos com a minha mascote. Escolha um e jogue!</p><p class="nota" data-t="nota" hidden></p></div>
+<div class="palco"><div class="disco"></div><div class="anel"><i></i></div><img src="assets/img/mascote/feliz.webp" width="419" height="720" alt="Mascote da Dannia segurando um café" data-t-alt="mascote">
 <span class="ficha f1" aria-hidden="true">☕</span><span class="ficha f2" aria-hidden="true"><b>&lt;/&gt;</b></span><span class="ficha f3" aria-hidden="true"><svg viewBox="0 3 24 18" aria-hidden="true"><rect width="24" height="24" fill="#009b3a"/><path d="M12 4l10 8-10 8L2 12z" fill="#fedf00"/><circle cx="12" cy="12" r="4.4" fill="#002776"/></svg></span><span class="ficha f4" aria-hidden="true"><svg viewBox="0 3 24 18" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="8" height="24" fill="#009246"/><rect x="16" width="8" height="24" fill="#ce2b37"/></svg></span></div>
 </section>
-<section class="jogos" id="jogos" tabindex="-1" aria-label="Jogos">
+<section class="jogos" id="jogos" tabindex="-1" aria-label="Jogos" data-t-nome="jogos">
 <a class="jogo" href="dannia-catch.html">
 <span class="tela t-dannia-catch"><img src="assets/img/jogos/dannia-catch.webp" width="720" height="450" alt=""><span class="emoji" aria-hidden="true">☕</span></span>
-<span class="info"><h2>DANNIA CATCH</h2><p>Pegue os cafés, fuja das bombas e encha a barra do TURBO para ganhar pontos em dobro.</p><span class="jogar">JOGAR</span></span>
+<span class="info"><h2>DANNIA CATCH</h2><p data-t="catch">Pegue os cafés, fuja das bombas e encha a barra do TURBO para ganhar pontos em dobro.</p><span class="jogar" data-t="jogar">JOGAR</span></span>
 </a>
 <a class="jogo" href="dannia-adventure.html">
 <span class="tela t-dannia-adventure"><img src="assets/img/jogos/dannia-adventure.webp" width="720" height="450" alt=""><span class="emoji" aria-hidden="true">🍄</span></span>
-<span class="info"><h2>DANNIA ADVENTURE</h2><p>Corra, pule, pegue moedas e cafés, pise nos bichinhos e chegue à bandeira em 3 fases.</p><span class="jogar">JOGAR</span></span>
+<span class="info"><h2>DANNIA ADVENTURE</h2><p data-t="adventure">Corra, pule, pegue moedas e cafés, pise nos bichinhos e chegue à bandeira em 3 fases.</p><span class="jogar" data-t="jogar">JOGAR</span></span>
 </a>
 <a class="jogo" href="flappy-dannia.html">
 <span class="tela t-flappy-dannia"><img src="assets/img/jogos/flappy-dannia.webp" width="720" height="450" alt=""><span class="emoji" aria-hidden="true">🐤</span></span>
-<span class="info"><h2>FLAPPY DANNIA</h2><p>Toque para voar entre os canos e pegue o café dourado para ganhar pontos extras.</p><span class="jogar">JOGAR</span></span>
+<span class="info"><h2>FLAPPY DANNIA</h2><p data-t="flappy">Toque para voar entre os canos e pegue o café dourado para ganhar pontos extras.</p><span class="jogar" data-t="jogar">JOGAR</span></span>
 </a>
 <a class="jogo" href="memoria-da-dannia.html">
 <span class="tela t-memoria-da-dannia"><img src="assets/img/jogos/memoria-da-dannia.webp" width="720" height="450" alt=""><span class="emoji" aria-hidden="true">🃏</span></span>
-<span class="info"><h2>MEMÓRIA DA DANNIA</h2><p>Vire as cartas e ache os pares das expressões da mascote.</p><span class="jogar">JOGAR</span></span>
+<span class="info"><h2 lang="pt-BR">MEMÓRIA DA DANNIA</h2><p data-t="memoria">Vire as cartas e ache os pares das expressões da mascote.</p><span class="jogar" data-t="jogar">JOGAR</span></span>
 </a>
 <a class="jogo" href="cobrinha-do-cafe.html">
 <span class="tela t-cobrinha-do-cafe"><img src="assets/img/jogos/cobrinha-do-cafe.webp" width="720" height="450" alt=""><span class="emoji" aria-hidden="true">🐍</span></span>
-<span class="info"><h2>COBRINHA DO CAFÉ</h2><p>Guie a mascote, coma os cafés e cresça sem bater nas paredes.</p><span class="jogar">JOGAR</span></span>
+<span class="info"><h2 lang="pt-BR">COBRINHA DO CAFÉ</h2><p data-t="cobrinha">Guie a mascote, coma os cafés e cresça sem bater nas paredes.</p><span class="jogar" data-t="jogar">JOGAR</span></span>
 </a>
 <a class="jogo" href="acerta-o-bichinho.html">
 <span class="tela t-acerta-o-bichinho"><img src="assets/img/jogos/acerta-o-bichinho.webp" width="720" height="450" alt=""><span class="emoji" aria-hidden="true">🔨</span></span>
-<span class="info"><h2>ACERTA O BICHINHO</h2><p>Acerte os bichinhos que sobem dos buracos, mas não acerte a mascote!</p><span class="jogar">JOGAR</span></span>
+<span class="info"><h2 lang="pt-BR">ACERTA O BICHINHO</h2><p data-t="acerta">Acerte os bichinhos que sobem dos buracos, mas não acerte a mascote!</p><span class="jogar" data-t="jogar">JOGAR</span></span>
 </a>
 </section>
 </main>
 <footer>
-<a href="https://www.instagram.com/dannia_lima_/" target="_blank" rel="noopener" aria-label="Instagram @dannia_lima_ (abre em outra aba)">
+<a href="https://www.instagram.com/dannia_lima_/" target="_blank" rel="noopener" aria-label="Instagram @dannia_lima_ (abre em outra aba)" data-t-nome="instagram">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
 <span>@dannia_lima_</span>
 <svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="2" fill="#009b3a"/><path d="M12 2l9.5 6.5L12 15 2.5 8.5z" fill="#fedf00"/><circle cx="12" cy="8.5" r="3.6" fill="#002776"/></svg>
 <svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="2" fill="#fff"/><path d="M2 0h6v17H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#009246"/><path d="M16 0h6a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-6z" fill="#ce2b37"/></svg>
 </a>
-<p class="casas"><a href="https://dannia-bio.vercel.app/">Bio</a><a href="https://dannialima.netlify.app/">Portfólio</a><a href="https://dannia-tech-corner.vercel.app/">Tech Corner</a></p>
-<p class="aviso">Sem cookies, sem anúncios e sem cadastro. O recorde fica só no seu aparelho.</p>
-<p class="aviso">© 2026 Dannia Lima <a href="privacidade.html"><span>Privacidade e informações legais</span></a></p>
+<p class="casas"><a href="https://dannia-bio.vercel.app/">Bio</a><a href="https://dannialima.netlify.app/" data-t="portfolio">Portfólio</a><a href="https://dannia-tech-corner.vercel.app/">Tech Corner</a></p>
+<p class="aviso" data-t="aviso">Sem cookies, sem anúncios e sem cadastro. O recorde e o idioma ficam só no seu aparelho.</p>
+<p class="aviso">© 2026 Dannia Lima <a href="privacidade.html"><span data-t="legal">Privacidade e informações legais</span></a></p>
 </footer>
+<script src="assets/js/idiomas.js"></script>
 <script>
 (function(){
 var canvas = document.getElementById('neural');
