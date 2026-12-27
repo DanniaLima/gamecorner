@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://dannialima.github.io/dannia-game-corner/?lang=it"><img src="assets/img/compartilhar/inicio.jpg" alt="Dannia Game Corner: la mascotte di Dannia con un caffè in mano e le anteprime dei sei giochi" width="100%"></a>
+<a href="https://dannialima.github.io/gamecorner/?lang=it"><img src="assets/img/compartilhar/inicio.jpg" alt="Dannia Game Corner: la mascotte di Dannia con un caffè in mano e le anteprime dei sei giochi" width="100%"></a>
 
 <p><a href="README.md">English</a> · <b>Italiano</b> · <a href="README.pt-BR.md">Português</a></p>
 
 <h3>Sei giochini per il browser con la mia mascotte, un caffè e tanto blu.</h3>
 
-<a href="https://dannialima.github.io/dannia-game-corner/?lang=it"><img src="https://img.shields.io/badge/Gioca%20ora-3B66E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Gioca ora"></a>
+<a href="https://dannialima.github.io/gamecorner/?lang=it"><img src="https://img.shields.io/badge/Gioca%20ora-3B66E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Gioca ora"></a>
 <br><br>
 <img src="https://img.shields.io/badge/HTML-22398A?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
 <img src="https://img.shields.io/badge/CSS-22398A?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
@@ -21,14 +21,14 @@ Questo è il mio angolo dei giochi sul web. Ogni gioco è la mia versione di un 
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/dannia-catch.html?lang=it"><img src="assets/img/jogos/dannia-catch.webp" alt="Dannia Catch" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/dannia-catch.html?lang=it"><b>Dannia Catch</b></a><br><sub>Prendi i caffè, schiva le bombe e riempi la barra TURBO per raddoppiare i punti.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/dannia-adventure.html?lang=it"><img src="assets/img/jogos/dannia-adventure.webp" alt="Dannia Adventure" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/dannia-adventure.html?lang=it"><b>Dannia Adventure</b></a><br><sub>Un platform in 3 livelli: corri, fai il doppio salto, raccogli monete e arriva alla bandiera.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/flappy-dannia.html?lang=it"><img src="assets/img/jogos/flappy-dannia.webp" alt="Flappy Dannia" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/flappy-dannia.html?lang=it"><b>Flappy Dannia</b></a><br><sub>Tocca per volare tra i tubi. Il caffè dorato vale punti extra.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/dannia-catch.html?lang=it"><img src="assets/img/jogos/dannia-catch.webp" alt="Dannia Catch" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/dannia-catch.html?lang=it"><b>Dannia Catch</b></a><br><sub>Prendi i caffè, schiva le bombe e riempi la barra TURBO per raddoppiare i punti.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/dannia-adventure.html?lang=it"><img src="assets/img/jogos/dannia-adventure.webp" alt="Dannia Adventure" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/dannia-adventure.html?lang=it"><b>Dannia Adventure</b></a><br><sub>Un platform in 3 livelli: corri, fai il doppio salto, raccogli monete e arriva alla bandiera.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/flappy-dannia.html?lang=it"><img src="assets/img/jogos/flappy-dannia.webp" alt="Flappy Dannia" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/flappy-dannia.html?lang=it"><b>Flappy Dannia</b></a><br><sub>Tocca per volare tra i tubi. Il caffè dorato vale punti extra.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/memoria-da-dannia.html?lang=it"><img src="assets/img/jogos/memoria-da-dannia.webp" alt="Memória da Dannia" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/memoria-da-dannia.html?lang=it"><b>Memória da Dannia</b></a><br><sub>Trova le coppie con le espressioni della mascotte, in tre livelli di difficoltà.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/cobrinha-do-cafe.html?lang=it"><img src="assets/img/jogos/cobrinha-do-cafe.webp" alt="Cobrinha do Café" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/cobrinha-do-cafe.html?lang=it"><b>Cobrinha do Café</b></a><br><sub>Il classico snake: mangia i caffè e non sbattere contro i muri né contro la tua coda.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/dannia-game-corner/acerta-o-bichinho.html?lang=it"><img src="assets/img/jogos/acerta-o-bichinho.webp" alt="Acerta o Bichinho" width="100%"></a><br><a href="https://dannialima.github.io/dannia-game-corner/acerta-o-bichinho.html?lang=it"><b>Acerta o Bichinho</b></a><br><sub>Colpisci gli animaletti che spuntano dal giardino, ma mai la mascotte.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/memoria-da-dannia.html?lang=it"><img src="assets/img/jogos/memoria-da-dannia.webp" alt="Memória da Dannia" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/memoria-da-dannia.html?lang=it"><b>Memória da Dannia</b></a><br><sub>Trova le coppie con le espressioni della mascotte, in tre livelli di difficoltà.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/cobrinha-do-cafe.html?lang=it"><img src="assets/img/jogos/cobrinha-do-cafe.webp" alt="Cobrinha do Café" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/cobrinha-do-cafe.html?lang=it"><b>Cobrinha do Café</b></a><br><sub>Il classico snake: mangia i caffè e non sbattere contro i muri né contro la tua coda.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/acerta-o-bichinho.html?lang=it"><img src="assets/img/jogos/acerta-o-bichinho.webp" alt="Acerta o Bichinho" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/acerta-o-bichinho.html?lang=it"><b>Acerta o Bichinho</b></a><br><sub>Colpisci gli animaletti che spuntano dal giardino, ma mai la mascotte.</sub></td>
 </tr>
 </table>
 
@@ -54,7 +54,7 @@ Questo è il mio angolo dei giochi sul web. Ogni gioco è la mia versione di un 
 ## 📁 Struttura
 
 ```text
-dannia-game-corner
+gamecorner
 ├── index.html                pagina iniziale, con i sei giochi
 ├── privacidade.html          privacy e note legali
 ├── dannia-catch.html         ogni gioco ha la sua pagina
@@ -83,7 +83,7 @@ Ogni gioco tiene regole, disegni e testi nel proprio file. Quello che si ripete 
 Non c'è niente da installare. Clona il repository e apri `index.html` nel browser:
 
 ```bash
-git clone https://github.com/DanniaLima/dannia-game-corner.git
+git clone https://github.com/DanniaLima/gamecorner.git
 ```
 
 Per vedere un'altra lingua, usa il selettore nella pagina iniziale o aggiungi `?lang=it`, `?lang=pt` o `?lang=en` all'indirizzo.
