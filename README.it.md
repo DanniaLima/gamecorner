@@ -6,12 +6,12 @@
 
 <h3>Sei giochini per il browser con la mia mascotte, un caffè e tanto blu.</h3>
 
-<a href="https://dannialima.github.io/gamecorner/?lang=it"><img src="https://img.shields.io/badge/Gioca%20ora-3B66E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Gioca ora"></a>
+<a href="https://dannialima.github.io/gamecorner/?lang=it"><img src="assets/img/botoes/jogar-it.svg" height="28" alt="Gioca ora"></a>
 <br><br>
-<img src="https://img.shields.io/badge/HTML-22398A?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
-<img src="https://img.shields.io/badge/CSS-22398A?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
-<img src="https://img.shields.io/badge/JavaScript-22398A?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript">
-<img src="https://img.shields.io/badge/GitHub%20Pages-22398A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages">
+<img src="assets/img/botoes/html.svg" height="28" alt="HTML">
+<img src="assets/img/botoes/css.svg" height="28" alt="CSS">
+<img src="assets/img/botoes/javascript.svg" height="28" alt="JavaScript">
+<img src="assets/img/botoes/github-pages.svg" height="28" alt="GitHub Pages">
 
 </div>
 
@@ -72,6 +72,7 @@ gamecorner
     │   ├── mascote           la mascotte, in 8 pose
     │   ├── jogos             immagini dei giochi usate nella pagina iniziale
     │   ├── compartilhar      anteprime per i link condivisi
+    │   ├── botoes            pulsanti usati nei README
     │   └── favicon.png       icona della scheda
     └── fontes                font e relative licenze
 ```
@@ -106,11 +107,11 @@ Il codice si può leggere e studiare liberamente. **La mascotte è esclusa:** fa
 Sono Dannia Lima, junior web developer in Italia, e studio Artificial Intelligence Developer & Data Analyst all'ITS Mario Volpato. Se i giochi ti sono piaciuti o vuoi parlare di un progetto, scrivimi:
 
 <p align="center">
-<a href="https://dannialima.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-3B66E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
-<a href="https://www.linkedin.com/in/dannialima/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge" alt="LinkedIn"></a>
-<a href="https://dannia-tech-corner.vercel.app/"><img src="https://img.shields.io/badge/Tech%20Corner-0EA5E9?style=for-the-badge" alt="Tech Corner"></a>
-<a href="https://dannia-bio.vercel.app/"><img src="https://img.shields.io/badge/Bio-22398A?style=for-the-badge" alt="Bio"></a>
-<a href="https://www.instagram.com/dannia_lima_/"><img src="https://img.shields.io/badge/Instagram-22398A?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+<a href="https://dannialima.netlify.app/"><img src="assets/img/botoes/portfolio.svg" height="28" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/dannialima/"><img src="assets/img/botoes/linkedin.svg" height="28" alt="LinkedIn"></a>
+<a href="https://dannia-tech-corner.vercel.app/"><img src="assets/img/botoes/tech-corner.svg" height="28" alt="Tech Corner"></a>
+<a href="https://dannia-bio.vercel.app/"><img src="assets/img/botoes/bio.svg" height="28" alt="Bio"></a>
+<a href="https://www.instagram.com/dannia_lima_/"><img src="assets/img/botoes/instagram.svg" height="28" alt="Instagram"></a>
 </p>
 
 <p align="center"><i>Fatto con 💙 e caffè da Dannia Lima</i></p>
