@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://dannialima.github.io/gamecorner/?lang=en"><img src="assets/img/compartilhar/inicio.jpg" alt="Dannia Game Corner: Dannia's mascot holding a coffee, with previews of the six games" width="100%"></a>
+<a href="https://games.dannialima.com/?lang=en"><img src="assets/img/compartilhar/inicio.jpg" alt="Dannia Game Corner: Dannia's mascot holding a coffee, with previews of the six games" width="100%"></a>
 
 <p><b>English</b> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a></p>
 
 <h3>Six little browser games starring my mascot, a coffee and a lot of blue.</h3>
 
-<a href="https://dannialima.github.io/gamecorner/?lang=en"><img src="assets/img/botoes/jogar-en.svg" height="28" alt="Play now"></a>
+<a href="https://games.dannialima.com/?lang=en"><img src="assets/img/botoes/jogar-en.svg" height="28" alt="Play now"></a>
 <br><br>
 <img src="assets/img/botoes/html.svg" height="28" alt="HTML">
 <img src="assets/img/botoes/css.svg" height="28" alt="CSS">
@@ -21,14 +21,14 @@ This is my games corner on the web. Each game is my take on a classic, with my m
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/dannia-catch.html?lang=en"><img src="assets/img/jogos/dannia-catch.webp" alt="Dannia Catch" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/dannia-catch.html?lang=en"><b>Dannia Catch</b></a><br><sub>Catch the coffees, dodge the bombs and fill the TURBO bar for double points.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/dannia-adventure.html?lang=en"><img src="assets/img/jogos/dannia-adventure.webp" alt="Dannia Adventure" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/dannia-adventure.html?lang=en"><b>Dannia Adventure</b></a><br><sub>A platform game in 3 levels: run, double jump, grab coins and reach the flag.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/flappy-dannia.html?lang=en"><img src="assets/img/jogos/flappy-dannia.webp" alt="Flappy Dannia" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/flappy-dannia.html?lang=en"><b>Flappy Dannia</b></a><br><sub>Tap to fly between the pipes. The golden coffee is worth extra points.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://games.dannialima.com/dannia-catch.html?lang=en"><img src="assets/img/jogos/dannia-catch.webp" alt="Dannia Catch" width="100%"></a><br><a href="https://games.dannialima.com/dannia-catch.html?lang=en"><b>Dannia Catch</b></a><br><sub>Catch the coffees, dodge the bombs and fill the TURBO bar for double points.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://games.dannialima.com/dannia-adventure.html?lang=en"><img src="assets/img/jogos/dannia-adventure.webp" alt="Dannia Adventure" width="100%"></a><br><a href="https://games.dannialima.com/dannia-adventure.html?lang=en"><b>Dannia Adventure</b></a><br><sub>A platform game in 3 levels: run, double jump, grab coins and reach the flag.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://games.dannialima.com/flappy-dannia.html?lang=en"><img src="assets/img/jogos/flappy-dannia.webp" alt="Flappy Dannia" width="100%"></a><br><a href="https://games.dannialima.com/flappy-dannia.html?lang=en"><b>Flappy Dannia</b></a><br><sub>Tap to fly between the pipes. The golden coffee is worth extra points.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/memoria-da-dannia.html?lang=en"><img src="assets/img/jogos/memoria-da-dannia.webp" alt="Memória da Dannia" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/memoria-da-dannia.html?lang=en"><b>Memória da Dannia</b></a><br><sub>Match the mascot's expressions, in three difficulty levels.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/cobrinha-do-cafe.html?lang=en"><img src="assets/img/jogos/cobrinha-do-cafe.webp" alt="Cobrinha do Café" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/cobrinha-do-cafe.html?lang=en"><b>Cobrinha do Café</b></a><br><sub>A snake game: eat the coffees and don't hit the walls or your own tail.</sub></td>
-<td width="33%" valign="top" align="center"><a href="https://dannialima.github.io/gamecorner/acerta-o-bichinho.html?lang=en"><img src="assets/img/jogos/acerta-o-bichinho.webp" alt="Acerta o Bichinho" width="100%"></a><br><a href="https://dannialima.github.io/gamecorner/acerta-o-bichinho.html?lang=en"><b>Acerta o Bichinho</b></a><br><sub>Whack the critters that pop out of the garden, but never the mascot.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://games.dannialima.com/memoria-da-dannia.html?lang=en"><img src="assets/img/jogos/memoria-da-dannia.webp" alt="Memória da Dannia" width="100%"></a><br><a href="https://games.dannialima.com/memoria-da-dannia.html?lang=en"><b>Memória da Dannia</b></a><br><sub>Match the mascot's expressions, in three difficulty levels.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://games.dannialima.com/cobrinha-do-cafe.html?lang=en"><img src="assets/img/jogos/cobrinha-do-cafe.webp" alt="Cobrinha do Café" width="100%"></a><br><a href="https://games.dannialima.com/cobrinha-do-cafe.html?lang=en"><b>Cobrinha do Café</b></a><br><sub>A snake game: eat the coffees and don't hit the walls or your own tail.</sub></td>
+<td width="33%" valign="top" align="center"><a href="https://games.dannialima.com/acerta-o-bichinho.html?lang=en"><img src="assets/img/jogos/acerta-o-bichinho.webp" alt="Acerta o Bichinho" width="100%"></a><br><a href="https://games.dannialima.com/acerta-o-bichinho.html?lang=en"><b>Acerta o Bichinho</b></a><br><sub>Whack the critters that pop out of the garden, but never the mascot.</sub></td>
 </tr>
 </table>
 
@@ -107,10 +107,10 @@ Feel free to read and study the code. **The mascot is not included:** she is par
 I'm Dannia Lima, a junior web developer based in Italy, studying Artificial Intelligence Developer & Data Analyst at ITS Mario Volpato. If you liked the games or want to talk about a project, get in touch:
 
 <p align="center">
-<a href="https://dannialima.netlify.app/"><img src="assets/img/botoes/portfolio.svg" height="28" alt="Portfolio"></a>
+<a href="https://dannialima.com/"><img src="assets/img/botoes/portfolio.svg" height="28" alt="Portfolio"></a>
 <a href="https://www.linkedin.com/in/dannialima/"><img src="assets/img/botoes/linkedin.svg" height="28" alt="LinkedIn"></a>
-<a href="https://dannia-tech-corner.vercel.app/"><img src="assets/img/botoes/tech-corner.svg" height="28" alt="Tech Corner"></a>
-<a href="https://dannia-bio.vercel.app/"><img src="assets/img/botoes/bio.svg" height="28" alt="Bio"></a>
+<a href="https://tech.dannialima.com/"><img src="assets/img/botoes/tech-corner.svg" height="28" alt="Tech Corner"></a>
+<a href="https://bio.dannialima.com/"><img src="assets/img/botoes/bio.svg" height="28" alt="Bio"></a>
 <a href="https://www.instagram.com/dannia_lima_/"><img src="assets/img/botoes/instagram.svg" height="28" alt="Instagram"></a>
 </p>
 
