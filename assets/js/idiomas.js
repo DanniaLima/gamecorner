@@ -24,7 +24,12 @@
       portfolio: 'Portfólio',
       aviso: 'Sem cookies, sem anúncios e sem cadastro. O recorde e o idioma ficam só no seu aparelho.',
       legal: 'Privacidade e informações legais',
-      voltar: 'Voltar aos jogos'
+      voltar: 'Voltar aos jogos',
+      erroTitulo: 'Página não encontrada | Dannia Game Corner',
+      erroDescricao: 'Esta página não existe. Volte aos jogos do Dannia Game Corner.',
+      erroRotulo: 'Erro 404: página não encontrada',
+      erroSub: 'A mascote procurou tanto que ficou tonta, mas esta página não existe ou mudou de lugar.',
+      erroMascote: 'Mascote da Dannia tonta, com estrelas em volta da cabeça'
     },
     it: {
       inicioTitulo: 'Dannia Game Corner',
@@ -48,7 +53,12 @@
       portfolio: 'Portfolio',
       aviso: 'Niente cookie, niente pubblicità e nessuna registrazione. Il record e la lingua restano solo sul tuo dispositivo.',
       legal: 'Privacy e note legali',
-      voltar: 'Torna ai giochi'
+      voltar: 'Torna ai giochi',
+      erroTitulo: 'Pagina non trovata | Dannia Game Corner',
+      erroDescricao: 'Questa pagina non esiste. Torna ai giochi di Dannia Game Corner.',
+      erroRotulo: 'Errore 404: pagina non trovata',
+      erroSub: 'La mascotte ha cercato così tanto che le gira la testa, ma questa pagina non esiste o è stata spostata.',
+      erroMascote: 'La mascotte di Dannia stordita, con le stelline intorno alla testa'
     },
     en: {
       inicioTitulo: 'Dannia Game Corner',
@@ -72,7 +82,12 @@
       portfolio: 'Portfolio',
       aviso: 'No cookies, no ads and no sign-up. Your high score and language stay on your device.',
       legal: 'Privacy and legal information',
-      voltar: 'Back to the games'
+      voltar: 'Back to the games',
+      erroTitulo: 'Page not found | Dannia Game Corner',
+      erroDescricao: 'This page doesn\'t exist. Head back to the games at Dannia Game Corner.',
+      erroRotulo: 'Error 404: page not found',
+      erroSub: 'The mascot searched so hard she got dizzy, but this page doesn\'t exist or has moved.',
+      erroMascote: 'Dannia\'s mascot looking dizzy, with stars around her head'
     }
   };
   var HTML_LANG = { it: 'it', pt: 'pt-BR', en: 'en' };
