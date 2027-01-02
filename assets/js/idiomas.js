@@ -114,6 +114,9 @@
     b.addEventListener('click', function () { salvar(b.dataset.lang); mostrar(b.dataset.lang); });
   });
 
+  // Ano do rodapé: sempre o ano atual. Sem JavaScript, fica o que está escrito na página.
+  document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
   var doEndereco = valido((new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase());
   if (doEndereco) salvar(doEndereco);
   mostrar(doEndereco || valido(salvo()) || valido((navigator.language || '').slice(0, 2).toLowerCase()) || 'it');
